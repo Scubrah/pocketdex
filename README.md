@@ -43,6 +43,21 @@ Shop version rules: a shop is kept only when its title, the intro paragraph of i
 names a Gen I–III game (or the page is Gen-III-only, e.g. Mauville Game Corner / Trainer Hill; Sevii and Orre
 pages default to their games). This keeps ORAS/HGSS/LGPE-only shops out.
 
+## v5: region maps, sortable tables, red header
+
+- `python3 tools/regionmap_fetch.py` — for every place, fetches the Gen-III-era revision of its Bulbagarden Archives
+  town-map highlight image (Hoenn RSE 257×159, Johto HGSS, Sevii FRLG; Kanto mainland uses the current HGSS-style
+  map because Archives only kept FRLG revisions for ~13 places). Polite: 1.5 s between requests, backoff on 5xx,
+  cached in raw-maps/regionrev/ (never refetched).
+- `python3 tools/regionmap_build.py` — clusters the highlight images per base map, aligns offset revisions, takes the
+  per-pixel most common colour as the clean base map, and turns each place's highlight (diff vs base) into hotspot
+  rectangles. Writes site/maps/region-*.webp and site/data/rmaps.json. Run after maps_build, before build_sw.
+  Verify with the overlay images (screenshots-review/design-v5/overlay-*.png).
+- Tables: every `table.wt` gets tap-to-sort headers automatically (asc → desc → default); type columns sort in
+  type-chart order, category Phys → Spec → Status, '—' always last.
+- Service worker now precaches with `cache: 'reload'` and the page reloads once when an update takes over.
+- Tests: `node tools/test/design-v5.mjs` (local, offline), `node tools/test/live-offline.mjs` (live URL).
+
 ## Deploy / update (GitHub Pages)
 
 Live: https://scubrah.github.io/pocketdex/ — repo: https://github.com/Scubrah/pocketdex

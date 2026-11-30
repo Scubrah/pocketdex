@@ -19,9 +19,10 @@ const ROMAN = ['', 'I', 'II', 'III'];
 let PL = {shops:{}, gyms:{}, league:{}, npcs:{}, poi:{}}, TUTORS = {}, NPCBYPOKE = {}, SHOPITEM = {}, LI = {}, ITEMLOC = {}, MAPS = {}, D, L, E, B, P = {}, MV = {}, AB = {}, TY = {}, LOC = {}, encByPoke = {}, learnIdx = null;
 const scrollPos = {}, state = {q:'', type:'', gen:'', mq:'', mtype:'', mcat:'', lreg:'1', lver:null, lgame:'E', spr:'e'};
 
+let RMAPS = [];
 async function load() {
   const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-  [D, L, E, B, MAPS, LI, PL] = await Promise.all(['data/dex.json','data/learn.json','data/enc.json','data/bp.json','data/maps.json','data/litems.json','data/places.json'].map(j));
+  [D, L, E, B, MAPS, LI, PL, RMAPS] = await Promise.all(['data/dex.json','data/learn.json','data/enc.json','data/bp.json','data/maps.json','data/litems.json','data/places.json','data/rmaps.json'].map(j));
   Object.entries(PL.npcs).forEach(([lid, ns]) => ns.forEach(n => { if (n.m) (TUTORS[n.m] ||= []).push([+lid, n]); [n.p, n.p2].forEach(x => x && (NPCBYPOKE[x] ||= []).push([+lid, n])); }));
   Object.entries(PL.shops).forEach(([lid, ss]) => ss.forEach(sh => sh.it.forEach(r => (SHOPITEM[r[0]] ||= []).push([+lid, sh, r]))));
   Object.entries(LI).forEach(([lid, rows]) => rows.forEach(r => (ITEMLOC[r[0]] ||= []).push([+lid, ...r.slice(1)])));
@@ -82,21 +83,28 @@ const kidsOf = id => D.pokemon.filter(x => !x.form && x.fr === id);
 const lcfirst = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 
 // ---------- Pokédex list ----------
+const LSORT = [['', 'Sort: #'], ['name', 'Name A–Z'], ['type', 'Type'], ['bst', 'Base stat total ↓'], ['bstu', 'Base stat total ↑']];
+const bst = p => (p.s || []).reduce((a, b) => a + b, 0);
+const LSORTF = {name: (a, b) => a.n.localeCompare(b.n), type: (a, b) => a.t[0] - b.t[0] || (a.t[1] ?? -1) - (b.t[1] ?? -1) || a.sid - b.sid,
+  bst: (a, b) => bst(b) - bst(a) || a.sid - b.sid, bstu: (a, b) => bst(a) - bst(b) || a.sid - b.sid};
 function listView() {
   setTitle('Pokédex');
   $('#app').innerHTML = `<div class="search"><input type="search" id="q" placeholder="Search by name or number" value="${esc(state.q)}" autocomplete="off">
    <div class="row"><select id="ft"><option value="">All types</option>${D.types.map(t => `<option value="${t.id}" ${state.type == t.id ? 'selected' : ''}>${t.n}</option>`).join('')}</select>
-   <select id="fg"><option value="">All generations</option>${[1, 2, 3].map(g => `<option ${state.gen == g ? 'selected' : ''} value="${g}">Generation ${ROMAN[g]}</option>`).join('')}</select></div>
+   <select id="fg"><option value="">All gens</option>${[1, 2, 3].map(g => `<option ${state.gen == g ? 'selected' : ''} value="${g}">Gen ${ROMAN[g]}</option>`).join('')}</select>
+   <select id="fs" aria-label="Sort">${LSORT.map(([k, n]) => `<option value="${k}" ${(state.lsort || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
    <div class="count" id="cnt"></div></div><ul class="list" id="pl"></ul>`;
   const draw = () => {
     const q = state.q.trim().toLowerCase(), qn = q.replace(/^#?0*/, '');
     const rows = D.pokemon.filter(p => (!q || p.n.toLowerCase().includes(q) || String(p.sid) === qn) && (!state.type || p.t.includes(+state.type)) && (!state.gen || P[p.sid].g == state.gen));
+    const so = state.lsort || ''; if (so) rows.sort(LSORTF[so]);
     $('#cnt').textContent = `${rows.length} Pokémon`;
     $('#pl').innerHTML = rows.map(p => `<li><a href="#/p/${p.id}"><span class="num">${pad(p.sid)}</span>${sprite(p.id, 40)}<span class="nm">${esc(p.n)}${p.form ? `<small>${esc(p.form)}</small>` : ''}</span><span class="types">${p.t.map(t => `<span class="t sm" style="background:${TC[tname(t)]}">${tname(t)}</span>`).join('')}</span></a></li>`).join('') || '<li class="dim" style="padding:12px">No matches</li>';
   };
   $('#q').oninput = e => { state.q = e.target.value; draw(); };
   $('#ft').onchange = e => { state.type = e.target.value; draw(); };
   $('#fg').onchange = e => { state.gen = e.target.value; draw(); };
+  $('#fs').onchange = e => { state.lsort = e.target.value; draw(); };
   draw();
 }
 
@@ -365,8 +373,8 @@ const PFILT = [['', 'All'], ['town', 'Towns'], ['gym', 'Gyms'], ['shop', 'Shops'
 function locationsView() {
   setTitle('Locations');
   $('#app').innerHTML = `<div class="search"><div class="seg" id="rg" style="margin:0">${Object.entries(REG).map(([k, [n]]) => `<button data-r="${k}">${n}</button>`).join('')}</div>
-   <div class="seg" id="pf" style="margin:6px 0 0">${PFILT.map(([k, n]) => `<button data-f="${k}">${n}</button>`).join('')}</div><div class="count" id="cnt"></div></div><ul class="list" id="ll"></ul>`;
-  const draw = () => { const f = state.pfilt || '';
+   <div class="seg" id="pf" style="margin:6px 0 0">${PFILT.map(([k, n]) => `<button data-f="${k}">${n}</button>`).join('')}</div><div class="count" id="cnt"></div></div><div id="rmap"></div><ul class="list" id="ll"></ul>`;
+  const draw = () => { const f = state.pfilt || ''; drawRegionMap(f);
     const ls = E.locations.filter(l => l.r == state.lreg && !/^Roaming|Pokecenter$/.test(l.n) && (!f || placeKinds(l).has(f)));
     $('#cnt').textContent = `${ls.length} ${f ? PFILT.find(x => x[0] === f)[1].toLowerCase() : 'places'}`;
     $('#ll').innerHTML = ls.map(l => { const k = placeKinds(l), vs = locVersions(l);
@@ -375,6 +383,35 @@ function locationsView() {
     $$('#rg button').forEach(b => b.classList.toggle('on', b.dataset.r === state.lreg)); $$('#pf button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); };
   $('#rg').onclick = e => { if (e.target.dataset.r) { state.lreg = e.target.dataset.r; draw(); } };
   $('#pf').onclick = e => { if (e.target.dataset.f !== undefined) { state.pfilt = e.target.dataset.f; draw(); } }; draw();
+}
+function drawRegionMap(f) {
+  const el = $('#rmap'); const ms = RMAPS.filter(m => m.r == state.lreg);
+  if (!ms.length) { el.innerHTML = ''; return; }
+  const m = ms.find(x => x.key === state.rmk) || ms[0], z = state.rmz || 1;
+  // group locations sharing identical rectangles (e.g. a city and a building inside it)
+  const groups = {}; m.hs.forEach(([lid, rs]) => { if (!LOC[lid]) return; const k = JSON.stringify(rs); (groups[k] ||= {rs, ids: []}).ids.push(lid); });
+  const area = g => g.rs.reduce((a, r) => a + r[2] * r[3], 0);
+  const gl = Object.values(groups).sort((a, b) => area(b) - area(a));
+  const hs = gl.map(g => { g.ids.sort((a, b) => (TOWN_RX.test(LOC[b].n) - TOWN_RX.test(LOC[a].n)) || LOC[a].n.length - LOC[b].n.length);
+    const on = !f || g.ids.some(id => placeKinds(LOC[id]).has(f)); const label = g.ids.map(id => LOC[id].n).join(' / ');
+    return g.rs.map(r => `<a class="hs${on ? '' : ' dim'}" data-l="${g.ids.join(',')}" href="#/l/${g.ids[0]}" aria-label="${esc(label)}" title="${esc(label)}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></a>`).join(''); }).join('');
+  el.innerHTML = `<div class="rmap">${ms.length > 1 ? `<div class="rmtabs">${ms.map(x => `<button data-k="${x.key}" class="${x === m ? 'on' : ''}">${esc(x.title)}</button>`).join('')}</div>` : ''}
+    <div class="rmscroll"><div class="rmwrap" style="width:${100 * z}%;aspect-ratio:${m.w}/${m.h}"><img src="${m.img}" alt="${esc(m.title)} map">${hs}</div></div>
+    <div class="rmbar"><span>Tap a place to open it${f ? ' · dimmed = not in filter' : ''}</span><button data-z="-1" aria-label="Zoom out">−</button><button data-z="1" aria-label="Zoom in">+</button></div></div>`;
+  el.onclick = e => {
+    const t = e.target.closest('[data-k]'); if (t) { state.rmk = t.dataset.k; drawRegionMap(f); return; }
+    const zb = e.target.closest('[data-z]'); if (zb) { const zs = [1, 1.5, 2, 3]; state.rmz = zs[Math.max(0, Math.min(zs.length - 1, zs.indexOf(state.rmz || 1) + +zb.dataset.z))]; drawRegionMap(f); return; }
+    const p = e.target.closest('.rmpop a'); if (p) return;
+    const h = e.target.closest('.hs'); el.querySelector('.rmpop')?.remove(); el.querySelectorAll('.hs.hl').forEach(x => x.classList.remove('hl'));
+    if (!h) return;
+    // every hotspot under the finger (overlapping town + building/route) -> chooser if more than one place
+    const ids = [...new Set(document.elementsFromPoint(e.clientX, e.clientY).filter(x => x.classList?.contains('hs')).flatMap(x => x.dataset.l.split(',')))]
+      .sort((a, b) => (TOWN_RX.test(LOC[b].n) - TOWN_RX.test(LOC[a].n)));
+    if (ids.length === 1 && ids[0] !== h.dataset.l.split(',')[0]) { e.preventDefault(); location.hash = '#/l/' + ids[0]; return; }
+    if (ids.length > 1) { e.preventDefault(); h.classList.add('hl');
+      const pop = document.createElement('div'); pop.className = 'rmpop'; pop.style.left = h.style.left; pop.style.top = `calc(${h.style.top} + ${h.style.height})`;
+      pop.innerHTML = ids.map(id => `<a href="#/l/${id}">${esc(LOC[id].n)}</a>`).join(''); h.parentNode.appendChild(pop); }
+  };
 }
 const monRow = m => `<tr><td><a class="lnkrow" href="#/p/${m[0]}">${sprite(m[0], 40)}<span>${esc(pname(m[0]))}${m[3] || m[4] ? `<br><span class="dim small">${[m[4] && AB[m[4]] ? AB[m[4]].n : '', m[3] ? '@ ' + ikName(m[3]) : ''].filter(Boolean).join(' · ')}</span>` : ''}</span></a></td><td class="n">${m[1] ?? '—'}</td><td class="small mvs">${m[2].map(mlink).join('<br>') || '—'}</td></tr>`;
 const battleBlock = (b, title) => `<div class="battle"><div class="bhead"><b>${esc(title)}</b>${b.lbl ? ` <span class="how" style="background:#5a4a8a">${esc(b.lbl)}</span>` : ''}${b.prize ? ` <span class="dim small">Prize ${esc(b.prize.startsWith('₽') ? b.prize : '₽' + b.prize)}</span>` : ''}</div>
@@ -505,4 +542,75 @@ document.addEventListener('click', e => { const j = e.target.closest('[data-jump
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 window.addEventListener('hashchange', route);
 load().then(route).catch(e => { $('#app').innerHTML = `<p>Failed to load data: ${esc(e.message)}</p>`; });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  // after an update finishes downloading, reload once so the new version shows (not on first install)
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js');
+}
+
+// ---------- sortable tables (tap a column header: asc → desc → default) ----------
+const TORDER = () => Object.fromEntries(D.types.map((t, i) => [t.n.toLowerCase(), i]));
+const CATO = {phys: 0, spec: 1, stat: 2};
+function cellKey(td) {
+  if (!td) return null;
+  if (td.dataset.s !== undefined) return isNaN(+td.dataset.s) ? td.dataset.s : +td.dataset.s;
+  const t = td.querySelector('.t'); if (t) { const o = TORDER()[t.textContent.trim().toLowerCase()]; if (o !== undefined) return o; }
+  const c = td.querySelector('.cat'); if (c) return CATO[c.textContent.trim().toLowerCase()] ?? 9;
+  const g = td.querySelector('.gb, .gbadge, [class*="gb"]');
+  let x = td.textContent.replace(/\s+/g, ' ').trim();
+  if (!x || /^[—–-]$/.test(x) || x === 'None') return null;
+  let m = x.match(/^(TM|HM)\s?(\d+)/); if (m) return (m[1] === 'HM' ? 100 : 0) + +m[2];
+  m = x.replace(/^(Lv\.?|₽)\s*/, '').match(/^(\d[\d,]*(?:\.\d+)?)/); if (m && /^[₽\d]|^Lv/.test(x)) return parseFloat(m[1].replace(/,/g, ''));
+  return x.toLowerCase();
+}
+function sortTable(table, col, dir) {
+  const tb = table.tBodies[0]; if (!tb) return;
+  const rows = [...tb.rows];
+  rows.forEach((r, i) => { if (r.dataset.o === undefined) r.dataset.o = i; });
+  // group rows under section-header rows (single cell spanning the table)
+  const groups = []; let cur = {head: null, rows: []}; groups.push(cur);
+  rows.forEach(r => { if (r.cells.length === 1 && r.cells[0].colSpan > 1) { cur = {head: r, rows: []}; groups.push(cur); } else cur.rows.push(r); });
+  const numeric = rows.every(r => { const k = r.cells.length > col ? cellKey(r.cells[col]) : null; return k === null || typeof k === 'number'; });
+  groups.forEach(gp => {
+    gp.rows.sort((a, b) => {
+      if (!dir) return a.dataset.o - b.dataset.o;
+      const ka = cellKey(a.cells[col]), kb = cellKey(b.cells[col]);
+      if (ka === null && kb === null) return a.dataset.o - b.dataset.o;
+      if (ka === null) return 1; if (kb === null) return -1;
+      const r = numeric ? ka - kb : String(ka).localeCompare(String(kb), undefined, {numeric: true});
+      return (dir === 'asc' ? r : -r) || a.dataset.o - b.dataset.o;
+    });
+  });
+  const frag = document.createDocumentFragment();
+  groups.forEach(gp => { if (gp.head) frag.appendChild(gp.head); gp.rows.forEach(r => frag.appendChild(r)); });
+  tb.appendChild(frag);
+}
+function enhanceTables(root) {
+  root.querySelectorAll('table.wt:not([data-st])').forEach(t => {
+    t.dataset.st = '1';
+    if (t.classList.contains('stats') || t.classList.contains('nosort') || t.querySelector('[rowspan]')) return;
+    const tb = t.tBodies[0]; if (!tb || tb.rows.length < 2 || !t.tHead) return;
+    [...t.tHead.rows[0].cells].forEach(th => { if (th.textContent.trim()) th.classList.add('sortable'); });
+  });
+}
+document.addEventListener('click', e => {
+  const th = e.target.closest('th.sortable'); if (!th) return;
+  const table = th.closest('table'), col = th.cellIndex;
+  const next = {'': 'asc', asc: 'desc', desc: ''}[th.dataset.dir || ''];
+  table.tHead.querySelectorAll('th').forEach(x => { x.dataset.dir = ''; x.classList.remove('asc', 'desc'); });
+  th.dataset.dir = next; if (next) th.classList.add(next);
+  sortTable(table, col, next);
+});
+new MutationObserver(() => enhanceTables($('#app'))).observe($('#app'), {childList: true, subtree: true});
+
+// ---------- red header: collapse on scroll down, back on scroll up / at top ----------
+{ let lastY = 0, ticking = false;
+  const upd = () => { const y = window.scrollY, d = y - lastY;
+    if (y < 30) document.body.classList.remove('hdr-off');
+    else if (d > 6) document.body.classList.add('hdr-off');
+    else if (d < -10) document.body.classList.remove('hdr-off');
+    lastY = y; ticking = false; };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
+  window.addEventListener('hashchange', () => document.body.classList.remove('hdr-off'));
+}

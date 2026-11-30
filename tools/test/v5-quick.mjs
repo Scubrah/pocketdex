@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const B = 'http://localhost:8765/';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'dark', isMobile: true, hasTouch: true });
+const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+await page.goto(B + '#/p/330'); await page.waitForSelector('#lt table');
+const th = page.locator('#lt h3#s-tm + table th', { hasText: 'Type' });
+await th.click();
+console.log('TM sorted by type:', (await page.locator('#lt h3#s-tm + table tbody tr td:nth-child(3)').allTextContents()).join(','));
+await th.click(); console.log('desc:', (await page.locator('#lt h3#s-tm + table tbody tr td:nth-child(3)').allTextContents()).slice(0,4).join(','));
+const pw = page.locator('#lt h3#s-tm + table th', { hasText: 'Pwr' }); await pw.click();
+console.log('pwr asc:', (await page.locator('#lt h3#s-tm + table tbody tr td:nth-child(5)').allTextContents()).join(','));
+await page.goto(B + '#/types'); await page.waitForTimeout(400);
+const nb = await page.evaluate(() => { const r = document.querySelector('#tabs').getBoundingClientRect(); return [r.bottom, innerHeight, document.documentElement.scrollHeight]; });
+console.log('nav bottom/innerH/scrollH', nb);
+console.log('errors', errs);
+await browser.close();

@@ -27,7 +27,7 @@ const lid = await page.evaluate(() => [...document.querySelectorAll('#ll a')].fi
 await page.evaluate(() => { document.querySelector('#rg [data-r="3"]').click(); });
 const rid = await page.evaluate(() => [...document.querySelectorAll('#ll a')].find(a => a.textContent.startsWith('Route 119'))?.getAttribute('href'));
 await visit(rid, '#lt table', 'location'); await page.screenshot({ path: OUT + '3-route119-emerald.png' });
-await visit('#/p/151', '.card', 'mew (bulbapedia availability)'); await visit('#/about', 'h2', 'about');
+await visit('#/p/151', '.ibox', 'mew (bulbapedia availability)'); await visit('#/about', 'h2', 'about');
 await page.goBack(); await page.waitForTimeout(200);
 console.log('back nav ->', await page.evaluate(() => location.hash));
 console.log('views OK offline:', checks.join(', '));
