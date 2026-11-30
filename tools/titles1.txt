@@ -1,0 +1,1202 @@
+Bulbasaur (Pokémon)
+Ivysaur (Pokémon)
+Venusaur (Pokémon)
+Charmander (Pokémon)
+Charmeleon (Pokémon)
+Charizard (Pokémon)
+Squirtle (Pokémon)
+Wartortle (Pokémon)
+Blastoise (Pokémon)
+Caterpie (Pokémon)
+Metapod (Pokémon)
+Butterfree (Pokémon)
+Weedle (Pokémon)
+Kakuna (Pokémon)
+Beedrill (Pokémon)
+Pidgey (Pokémon)
+Pidgeotto (Pokémon)
+Pidgeot (Pokémon)
+Rattata (Pokémon)
+Raticate (Pokémon)
+Spearow (Pokémon)
+Fearow (Pokémon)
+Ekans (Pokémon)
+Arbok (Pokémon)
+Pikachu (Pokémon)
+Raichu (Pokémon)
+Sandshrew (Pokémon)
+Sandslash (Pokémon)
+Nidoran♀ (Pokémon)
+Nidorina (Pokémon)
+Nidoqueen (Pokémon)
+Nidoran♂ (Pokémon)
+Nidorino (Pokémon)
+Nidoking (Pokémon)
+Clefairy (Pokémon)
+Clefable (Pokémon)
+Vulpix (Pokémon)
+Ninetales (Pokémon)
+Jigglypuff (Pokémon)
+Wigglytuff (Pokémon)
+Zubat (Pokémon)
+Golbat (Pokémon)
+Oddish (Pokémon)
+Gloom (Pokémon)
+Vileplume (Pokémon)
+Paras (Pokémon)
+Parasect (Pokémon)
+Venonat (Pokémon)
+Venomoth (Pokémon)
+Diglett (Pokémon)
+Dugtrio (Pokémon)
+Meowth (Pokémon)
+Persian (Pokémon)
+Psyduck (Pokémon)
+Golduck (Pokémon)
+Mankey (Pokémon)
+Primeape (Pokémon)
+Growlithe (Pokémon)
+Arcanine (Pokémon)
+Poliwag (Pokémon)
+Poliwhirl (Pokémon)
+Poliwrath (Pokémon)
+Abra (Pokémon)
+Kadabra (Pokémon)
+Alakazam (Pokémon)
+Machop (Pokémon)
+Machoke (Pokémon)
+Machamp (Pokémon)
+Bellsprout (Pokémon)
+Weepinbell (Pokémon)
+Victreebel (Pokémon)
+Tentacool (Pokémon)
+Tentacruel (Pokémon)
+Geodude (Pokémon)
+Graveler (Pokémon)
+Golem (Pokémon)
+Ponyta (Pokémon)
+Rapidash (Pokémon)
+Slowpoke (Pokémon)
+Slowbro (Pokémon)
+Magnemite (Pokémon)
+Magneton (Pokémon)
+Farfetch’d (Pokémon)
+Doduo (Pokémon)
+Dodrio (Pokémon)
+Seel (Pokémon)
+Dewgong (Pokémon)
+Grimer (Pokémon)
+Muk (Pokémon)
+Shellder (Pokémon)
+Cloyster (Pokémon)
+Gastly (Pokémon)
+Haunter (Pokémon)
+Gengar (Pokémon)
+Onix (Pokémon)
+Drowzee (Pokémon)
+Hypno (Pokémon)
+Krabby (Pokémon)
+Kingler (Pokémon)
+Voltorb (Pokémon)
+Electrode (Pokémon)
+Exeggcute (Pokémon)
+Exeggutor (Pokémon)
+Cubone (Pokémon)
+Marowak (Pokémon)
+Hitmonlee (Pokémon)
+Hitmonchan (Pokémon)
+Lickitung (Pokémon)
+Koffing (Pokémon)
+Weezing (Pokémon)
+Rhyhorn (Pokémon)
+Rhydon (Pokémon)
+Chansey (Pokémon)
+Tangela (Pokémon)
+Kangaskhan (Pokémon)
+Horsea (Pokémon)
+Seadra (Pokémon)
+Goldeen (Pokémon)
+Seaking (Pokémon)
+Staryu (Pokémon)
+Starmie (Pokémon)
+Mr. Mime (Pokémon)
+Scyther (Pokémon)
+Jynx (Pokémon)
+Electabuzz (Pokémon)
+Magmar (Pokémon)
+Pinsir (Pokémon)
+Tauros (Pokémon)
+Magikarp (Pokémon)
+Gyarados (Pokémon)
+Lapras (Pokémon)
+Ditto (Pokémon)
+Eevee (Pokémon)
+Vaporeon (Pokémon)
+Jolteon (Pokémon)
+Flareon (Pokémon)
+Porygon (Pokémon)
+Omanyte (Pokémon)
+Omastar (Pokémon)
+Kabuto (Pokémon)
+Kabutops (Pokémon)
+Aerodactyl (Pokémon)
+Snorlax (Pokémon)
+Articuno (Pokémon)
+Zapdos (Pokémon)
+Moltres (Pokémon)
+Dratini (Pokémon)
+Dragonair (Pokémon)
+Dragonite (Pokémon)
+Mewtwo (Pokémon)
+Mew (Pokémon)
+Chikorita (Pokémon)
+Bayleef (Pokémon)
+Meganium (Pokémon)
+Cyndaquil (Pokémon)
+Quilava (Pokémon)
+Typhlosion (Pokémon)
+Totodile (Pokémon)
+Croconaw (Pokémon)
+Feraligatr (Pokémon)
+Sentret (Pokémon)
+Furret (Pokémon)
+Hoothoot (Pokémon)
+Noctowl (Pokémon)
+Ledyba (Pokémon)
+Ledian (Pokémon)
+Spinarak (Pokémon)
+Ariados (Pokémon)
+Crobat (Pokémon)
+Chinchou (Pokémon)
+Lanturn (Pokémon)
+Pichu (Pokémon)
+Cleffa (Pokémon)
+Igglybuff (Pokémon)
+Togepi (Pokémon)
+Togetic (Pokémon)
+Natu (Pokémon)
+Xatu (Pokémon)
+Mareep (Pokémon)
+Flaaffy (Pokémon)
+Ampharos (Pokémon)
+Bellossom (Pokémon)
+Marill (Pokémon)
+Azumarill (Pokémon)
+Sudowoodo (Pokémon)
+Politoed (Pokémon)
+Hoppip (Pokémon)
+Skiploom (Pokémon)
+Jumpluff (Pokémon)
+Aipom (Pokémon)
+Sunkern (Pokémon)
+Sunflora (Pokémon)
+Yanma (Pokémon)
+Wooper (Pokémon)
+Quagsire (Pokémon)
+Espeon (Pokémon)
+Umbreon (Pokémon)
+Murkrow (Pokémon)
+Slowking (Pokémon)
+Misdreavus (Pokémon)
+Unown (Pokémon)
+Wobbuffet (Pokémon)
+Girafarig (Pokémon)
+Pineco (Pokémon)
+Forretress (Pokémon)
+Dunsparce (Pokémon)
+Gligar (Pokémon)
+Steelix (Pokémon)
+Snubbull (Pokémon)
+Granbull (Pokémon)
+Qwilfish (Pokémon)
+Scizor (Pokémon)
+Shuckle (Pokémon)
+Heracross (Pokémon)
+Sneasel (Pokémon)
+Teddiursa (Pokémon)
+Ursaring (Pokémon)
+Slugma (Pokémon)
+Magcargo (Pokémon)
+Swinub (Pokémon)
+Piloswine (Pokémon)
+Corsola (Pokémon)
+Remoraid (Pokémon)
+Octillery (Pokémon)
+Delibird (Pokémon)
+Mantine (Pokémon)
+Skarmory (Pokémon)
+Houndour (Pokémon)
+Houndoom (Pokémon)
+Kingdra (Pokémon)
+Phanpy (Pokémon)
+Donphan (Pokémon)
+Porygon2 (Pokémon)
+Stantler (Pokémon)
+Smeargle (Pokémon)
+Tyrogue (Pokémon)
+Hitmontop (Pokémon)
+Smoochum (Pokémon)
+Elekid (Pokémon)
+Magby (Pokémon)
+Miltank (Pokémon)
+Blissey (Pokémon)
+Raikou (Pokémon)
+Entei (Pokémon)
+Suicune (Pokémon)
+Larvitar (Pokémon)
+Pupitar (Pokémon)
+Tyranitar (Pokémon)
+Lugia (Pokémon)
+Ho-Oh (Pokémon)
+Celebi (Pokémon)
+Treecko (Pokémon)
+Grovyle (Pokémon)
+Sceptile (Pokémon)
+Torchic (Pokémon)
+Combusken (Pokémon)
+Blaziken (Pokémon)
+Mudkip (Pokémon)
+Marshtomp (Pokémon)
+Swampert (Pokémon)
+Poochyena (Pokémon)
+Mightyena (Pokémon)
+Zigzagoon (Pokémon)
+Linoone (Pokémon)
+Wurmple (Pokémon)
+Silcoon (Pokémon)
+Beautifly (Pokémon)
+Cascoon (Pokémon)
+Dustox (Pokémon)
+Lotad (Pokémon)
+Lombre (Pokémon)
+Ludicolo (Pokémon)
+Seedot (Pokémon)
+Nuzleaf (Pokémon)
+Shiftry (Pokémon)
+Taillow (Pokémon)
+Swellow (Pokémon)
+Wingull (Pokémon)
+Pelipper (Pokémon)
+Ralts (Pokémon)
+Kirlia (Pokémon)
+Gardevoir (Pokémon)
+Surskit (Pokémon)
+Masquerain (Pokémon)
+Shroomish (Pokémon)
+Breloom (Pokémon)
+Slakoth (Pokémon)
+Vigoroth (Pokémon)
+Slaking (Pokémon)
+Nincada (Pokémon)
+Ninjask (Pokémon)
+Shedinja (Pokémon)
+Whismur (Pokémon)
+Loudred (Pokémon)
+Exploud (Pokémon)
+Makuhita (Pokémon)
+Hariyama (Pokémon)
+Azurill (Pokémon)
+Nosepass (Pokémon)
+Skitty (Pokémon)
+Delcatty (Pokémon)
+Sableye (Pokémon)
+Mawile (Pokémon)
+Aron (Pokémon)
+Lairon (Pokémon)
+Aggron (Pokémon)
+Meditite (Pokémon)
+Medicham (Pokémon)
+Electrike (Pokémon)
+Manectric (Pokémon)
+Plusle (Pokémon)
+Minun (Pokémon)
+Volbeat (Pokémon)
+Illumise (Pokémon)
+Roselia (Pokémon)
+Gulpin (Pokémon)
+Swalot (Pokémon)
+Carvanha (Pokémon)
+Sharpedo (Pokémon)
+Wailmer (Pokémon)
+Wailord (Pokémon)
+Numel (Pokémon)
+Camerupt (Pokémon)
+Torkoal (Pokémon)
+Spoink (Pokémon)
+Grumpig (Pokémon)
+Spinda (Pokémon)
+Trapinch (Pokémon)
+Vibrava (Pokémon)
+Flygon (Pokémon)
+Cacnea (Pokémon)
+Cacturne (Pokémon)
+Swablu (Pokémon)
+Altaria (Pokémon)
+Zangoose (Pokémon)
+Seviper (Pokémon)
+Lunatone (Pokémon)
+Solrock (Pokémon)
+Barboach (Pokémon)
+Whiscash (Pokémon)
+Corphish (Pokémon)
+Crawdaunt (Pokémon)
+Baltoy (Pokémon)
+Claydol (Pokémon)
+Lileep (Pokémon)
+Cradily (Pokémon)
+Anorith (Pokémon)
+Armaldo (Pokémon)
+Feebas (Pokémon)
+Milotic (Pokémon)
+Castform (Pokémon)
+Kecleon (Pokémon)
+Shuppet (Pokémon)
+Banette (Pokémon)
+Duskull (Pokémon)
+Dusclops (Pokémon)
+Tropius (Pokémon)
+Chimecho (Pokémon)
+Absol (Pokémon)
+Wynaut (Pokémon)
+Snorunt (Pokémon)
+Glalie (Pokémon)
+Spheal (Pokémon)
+Sealeo (Pokémon)
+Walrein (Pokémon)
+Clamperl (Pokémon)
+Huntail (Pokémon)
+Gorebyss (Pokémon)
+Relicanth (Pokémon)
+Luvdisc (Pokémon)
+Bagon (Pokémon)
+Shelgon (Pokémon)
+Salamence (Pokémon)
+Beldum (Pokémon)
+Metang (Pokémon)
+Metagross (Pokémon)
+Regirock (Pokémon)
+Regice (Pokémon)
+Registeel (Pokémon)
+Latias (Pokémon)
+Latios (Pokémon)
+Kyogre (Pokémon)
+Groudon (Pokémon)
+Rayquaza (Pokémon)
+Jirachi (Pokémon)
+Deoxys (Pokémon)
+Bulbasaur (Pokémon)/Generation III learnset
+Ivysaur (Pokémon)/Generation III learnset
+Venusaur (Pokémon)/Generation III learnset
+Charmander (Pokémon)/Generation III learnset
+Charmeleon (Pokémon)/Generation III learnset
+Charizard (Pokémon)/Generation III learnset
+Squirtle (Pokémon)/Generation III learnset
+Wartortle (Pokémon)/Generation III learnset
+Blastoise (Pokémon)/Generation III learnset
+Caterpie (Pokémon)/Generation III learnset
+Metapod (Pokémon)/Generation III learnset
+Butterfree (Pokémon)/Generation III learnset
+Weedle (Pokémon)/Generation III learnset
+Kakuna (Pokémon)/Generation III learnset
+Beedrill (Pokémon)/Generation III learnset
+Pidgey (Pokémon)/Generation III learnset
+Pidgeotto (Pokémon)/Generation III learnset
+Pidgeot (Pokémon)/Generation III learnset
+Rattata (Pokémon)/Generation III learnset
+Raticate (Pokémon)/Generation III learnset
+Spearow (Pokémon)/Generation III learnset
+Fearow (Pokémon)/Generation III learnset
+Ekans (Pokémon)/Generation III learnset
+Arbok (Pokémon)/Generation III learnset
+Pikachu (Pokémon)/Generation III learnset
+Raichu (Pokémon)/Generation III learnset
+Sandshrew (Pokémon)/Generation III learnset
+Sandslash (Pokémon)/Generation III learnset
+Nidoran♀ (Pokémon)/Generation III learnset
+Nidorina (Pokémon)/Generation III learnset
+Nidoqueen (Pokémon)/Generation III learnset
+Nidoran♂ (Pokémon)/Generation III learnset
+Nidorino (Pokémon)/Generation III learnset
+Nidoking (Pokémon)/Generation III learnset
+Clefairy (Pokémon)/Generation III learnset
+Clefable (Pokémon)/Generation III learnset
+Vulpix (Pokémon)/Generation III learnset
+Ninetales (Pokémon)/Generation III learnset
+Jigglypuff (Pokémon)/Generation III learnset
+Wigglytuff (Pokémon)/Generation III learnset
+Zubat (Pokémon)/Generation III learnset
+Golbat (Pokémon)/Generation III learnset
+Oddish (Pokémon)/Generation III learnset
+Gloom (Pokémon)/Generation III learnset
+Vileplume (Pokémon)/Generation III learnset
+Paras (Pokémon)/Generation III learnset
+Parasect (Pokémon)/Generation III learnset
+Venonat (Pokémon)/Generation III learnset
+Venomoth (Pokémon)/Generation III learnset
+Diglett (Pokémon)/Generation III learnset
+Dugtrio (Pokémon)/Generation III learnset
+Meowth (Pokémon)/Generation III learnset
+Persian (Pokémon)/Generation III learnset
+Psyduck (Pokémon)/Generation III learnset
+Golduck (Pokémon)/Generation III learnset
+Mankey (Pokémon)/Generation III learnset
+Primeape (Pokémon)/Generation III learnset
+Growlithe (Pokémon)/Generation III learnset
+Arcanine (Pokémon)/Generation III learnset
+Poliwag (Pokémon)/Generation III learnset
+Poliwhirl (Pokémon)/Generation III learnset
+Poliwrath (Pokémon)/Generation III learnset
+Abra (Pokémon)/Generation III learnset
+Kadabra (Pokémon)/Generation III learnset
+Alakazam (Pokémon)/Generation III learnset
+Machop (Pokémon)/Generation III learnset
+Machoke (Pokémon)/Generation III learnset
+Machamp (Pokémon)/Generation III learnset
+Bellsprout (Pokémon)/Generation III learnset
+Weepinbell (Pokémon)/Generation III learnset
+Victreebel (Pokémon)/Generation III learnset
+Tentacool (Pokémon)/Generation III learnset
+Tentacruel (Pokémon)/Generation III learnset
+Geodude (Pokémon)/Generation III learnset
+Graveler (Pokémon)/Generation III learnset
+Golem (Pokémon)/Generation III learnset
+Ponyta (Pokémon)/Generation III learnset
+Rapidash (Pokémon)/Generation III learnset
+Slowpoke (Pokémon)/Generation III learnset
+Slowbro (Pokémon)/Generation III learnset
+Magnemite (Pokémon)/Generation III learnset
+Magneton (Pokémon)/Generation III learnset
+Farfetch’d (Pokémon)/Generation III learnset
+Doduo (Pokémon)/Generation III learnset
+Dodrio (Pokémon)/Generation III learnset
+Seel (Pokémon)/Generation III learnset
+Dewgong (Pokémon)/Generation III learnset
+Grimer (Pokémon)/Generation III learnset
+Muk (Pokémon)/Generation III learnset
+Shellder (Pokémon)/Generation III learnset
+Cloyster (Pokémon)/Generation III learnset
+Gastly (Pokémon)/Generation III learnset
+Haunter (Pokémon)/Generation III learnset
+Gengar (Pokémon)/Generation III learnset
+Onix (Pokémon)/Generation III learnset
+Drowzee (Pokémon)/Generation III learnset
+Hypno (Pokémon)/Generation III learnset
+Krabby (Pokémon)/Generation III learnset
+Kingler (Pokémon)/Generation III learnset
+Voltorb (Pokémon)/Generation III learnset
+Electrode (Pokémon)/Generation III learnset
+Exeggcute (Pokémon)/Generation III learnset
+Exeggutor (Pokémon)/Generation III learnset
+Cubone (Pokémon)/Generation III learnset
+Marowak (Pokémon)/Generation III learnset
+Hitmonlee (Pokémon)/Generation III learnset
+Hitmonchan (Pokémon)/Generation III learnset
+Lickitung (Pokémon)/Generation III learnset
+Koffing (Pokémon)/Generation III learnset
+Weezing (Pokémon)/Generation III learnset
+Rhyhorn (Pokémon)/Generation III learnset
+Rhydon (Pokémon)/Generation III learnset
+Chansey (Pokémon)/Generation III learnset
+Tangela (Pokémon)/Generation III learnset
+Kangaskhan (Pokémon)/Generation III learnset
+Horsea (Pokémon)/Generation III learnset
+Seadra (Pokémon)/Generation III learnset
+Goldeen (Pokémon)/Generation III learnset
+Seaking (Pokémon)/Generation III learnset
+Staryu (Pokémon)/Generation III learnset
+Starmie (Pokémon)/Generation III learnset
+Mr. Mime (Pokémon)/Generation III learnset
+Scyther (Pokémon)/Generation III learnset
+Jynx (Pokémon)/Generation III learnset
+Electabuzz (Pokémon)/Generation III learnset
+Magmar (Pokémon)/Generation III learnset
+Pinsir (Pokémon)/Generation III learnset
+Tauros (Pokémon)/Generation III learnset
+Magikarp (Pokémon)/Generation III learnset
+Gyarados (Pokémon)/Generation III learnset
+Lapras (Pokémon)/Generation III learnset
+Ditto (Pokémon)/Generation III learnset
+Eevee (Pokémon)/Generation III learnset
+Vaporeon (Pokémon)/Generation III learnset
+Jolteon (Pokémon)/Generation III learnset
+Flareon (Pokémon)/Generation III learnset
+Porygon (Pokémon)/Generation III learnset
+Omanyte (Pokémon)/Generation III learnset
+Omastar (Pokémon)/Generation III learnset
+Kabuto (Pokémon)/Generation III learnset
+Kabutops (Pokémon)/Generation III learnset
+Aerodactyl (Pokémon)/Generation III learnset
+Snorlax (Pokémon)/Generation III learnset
+Articuno (Pokémon)/Generation III learnset
+Zapdos (Pokémon)/Generation III learnset
+Moltres (Pokémon)/Generation III learnset
+Dratini (Pokémon)/Generation III learnset
+Dragonair (Pokémon)/Generation III learnset
+Dragonite (Pokémon)/Generation III learnset
+Mewtwo (Pokémon)/Generation III learnset
+Mew (Pokémon)/Generation III learnset
+Chikorita (Pokémon)/Generation III learnset
+Bayleef (Pokémon)/Generation III learnset
+Meganium (Pokémon)/Generation III learnset
+Cyndaquil (Pokémon)/Generation III learnset
+Quilava (Pokémon)/Generation III learnset
+Typhlosion (Pokémon)/Generation III learnset
+Totodile (Pokémon)/Generation III learnset
+Croconaw (Pokémon)/Generation III learnset
+Feraligatr (Pokémon)/Generation III learnset
+Sentret (Pokémon)/Generation III learnset
+Furret (Pokémon)/Generation III learnset
+Hoothoot (Pokémon)/Generation III learnset
+Noctowl (Pokémon)/Generation III learnset
+Ledyba (Pokémon)/Generation III learnset
+Ledian (Pokémon)/Generation III learnset
+Spinarak (Pokémon)/Generation III learnset
+Ariados (Pokémon)/Generation III learnset
+Crobat (Pokémon)/Generation III learnset
+Chinchou (Pokémon)/Generation III learnset
+Lanturn (Pokémon)/Generation III learnset
+Pichu (Pokémon)/Generation III learnset
+Cleffa (Pokémon)/Generation III learnset
+Igglybuff (Pokémon)/Generation III learnset
+Togepi (Pokémon)/Generation III learnset
+Togetic (Pokémon)/Generation III learnset
+Natu (Pokémon)/Generation III learnset
+Xatu (Pokémon)/Generation III learnset
+Mareep (Pokémon)/Generation III learnset
+Flaaffy (Pokémon)/Generation III learnset
+Ampharos (Pokémon)/Generation III learnset
+Bellossom (Pokémon)/Generation III learnset
+Marill (Pokémon)/Generation III learnset
+Azumarill (Pokémon)/Generation III learnset
+Sudowoodo (Pokémon)/Generation III learnset
+Politoed (Pokémon)/Generation III learnset
+Hoppip (Pokémon)/Generation III learnset
+Skiploom (Pokémon)/Generation III learnset
+Jumpluff (Pokémon)/Generation III learnset
+Aipom (Pokémon)/Generation III learnset
+Sunkern (Pokémon)/Generation III learnset
+Sunflora (Pokémon)/Generation III learnset
+Yanma (Pokémon)/Generation III learnset
+Wooper (Pokémon)/Generation III learnset
+Quagsire (Pokémon)/Generation III learnset
+Espeon (Pokémon)/Generation III learnset
+Umbreon (Pokémon)/Generation III learnset
+Murkrow (Pokémon)/Generation III learnset
+Slowking (Pokémon)/Generation III learnset
+Misdreavus (Pokémon)/Generation III learnset
+Unown (Pokémon)/Generation III learnset
+Wobbuffet (Pokémon)/Generation III learnset
+Girafarig (Pokémon)/Generation III learnset
+Pineco (Pokémon)/Generation III learnset
+Forretress (Pokémon)/Generation III learnset
+Dunsparce (Pokémon)/Generation III learnset
+Gligar (Pokémon)/Generation III learnset
+Steelix (Pokémon)/Generation III learnset
+Snubbull (Pokémon)/Generation III learnset
+Granbull (Pokémon)/Generation III learnset
+Qwilfish (Pokémon)/Generation III learnset
+Scizor (Pokémon)/Generation III learnset
+Shuckle (Pokémon)/Generation III learnset
+Heracross (Pokémon)/Generation III learnset
+Sneasel (Pokémon)/Generation III learnset
+Teddiursa (Pokémon)/Generation III learnset
+Ursaring (Pokémon)/Generation III learnset
+Slugma (Pokémon)/Generation III learnset
+Magcargo (Pokémon)/Generation III learnset
+Swinub (Pokémon)/Generation III learnset
+Piloswine (Pokémon)/Generation III learnset
+Corsola (Pokémon)/Generation III learnset
+Remoraid (Pokémon)/Generation III learnset
+Octillery (Pokémon)/Generation III learnset
+Delibird (Pokémon)/Generation III learnset
+Mantine (Pokémon)/Generation III learnset
+Skarmory (Pokémon)/Generation III learnset
+Houndour (Pokémon)/Generation III learnset
+Houndoom (Pokémon)/Generation III learnset
+Kingdra (Pokémon)/Generation III learnset
+Phanpy (Pokémon)/Generation III learnset
+Donphan (Pokémon)/Generation III learnset
+Porygon2 (Pokémon)/Generation III learnset
+Stantler (Pokémon)/Generation III learnset
+Smeargle (Pokémon)/Generation III learnset
+Tyrogue (Pokémon)/Generation III learnset
+Hitmontop (Pokémon)/Generation III learnset
+Smoochum (Pokémon)/Generation III learnset
+Elekid (Pokémon)/Generation III learnset
+Magby (Pokémon)/Generation III learnset
+Miltank (Pokémon)/Generation III learnset
+Blissey (Pokémon)/Generation III learnset
+Raikou (Pokémon)/Generation III learnset
+Entei (Pokémon)/Generation III learnset
+Suicune (Pokémon)/Generation III learnset
+Larvitar (Pokémon)/Generation III learnset
+Pupitar (Pokémon)/Generation III learnset
+Tyranitar (Pokémon)/Generation III learnset
+Lugia (Pokémon)/Generation III learnset
+Ho-Oh (Pokémon)/Generation III learnset
+Celebi (Pokémon)/Generation III learnset
+Treecko (Pokémon)/Generation III learnset
+Grovyle (Pokémon)/Generation III learnset
+Sceptile (Pokémon)/Generation III learnset
+Torchic (Pokémon)/Generation III learnset
+Combusken (Pokémon)/Generation III learnset
+Blaziken (Pokémon)/Generation III learnset
+Mudkip (Pokémon)/Generation III learnset
+Marshtomp (Pokémon)/Generation III learnset
+Swampert (Pokémon)/Generation III learnset
+Poochyena (Pokémon)/Generation III learnset
+Mightyena (Pokémon)/Generation III learnset
+Zigzagoon (Pokémon)/Generation III learnset
+Linoone (Pokémon)/Generation III learnset
+Wurmple (Pokémon)/Generation III learnset
+Silcoon (Pokémon)/Generation III learnset
+Beautifly (Pokémon)/Generation III learnset
+Cascoon (Pokémon)/Generation III learnset
+Dustox (Pokémon)/Generation III learnset
+Lotad (Pokémon)/Generation III learnset
+Lombre (Pokémon)/Generation III learnset
+Ludicolo (Pokémon)/Generation III learnset
+Seedot (Pokémon)/Generation III learnset
+Nuzleaf (Pokémon)/Generation III learnset
+Shiftry (Pokémon)/Generation III learnset
+Taillow (Pokémon)/Generation III learnset
+Swellow (Pokémon)/Generation III learnset
+Wingull (Pokémon)/Generation III learnset
+Pelipper (Pokémon)/Generation III learnset
+Ralts (Pokémon)/Generation III learnset
+Kirlia (Pokémon)/Generation III learnset
+Gardevoir (Pokémon)/Generation III learnset
+Surskit (Pokémon)/Generation III learnset
+Masquerain (Pokémon)/Generation III learnset
+Shroomish (Pokémon)/Generation III learnset
+Breloom (Pokémon)/Generation III learnset
+Slakoth (Pokémon)/Generation III learnset
+Vigoroth (Pokémon)/Generation III learnset
+Slaking (Pokémon)/Generation III learnset
+Nincada (Pokémon)/Generation III learnset
+Ninjask (Pokémon)/Generation III learnset
+Shedinja (Pokémon)/Generation III learnset
+Whismur (Pokémon)/Generation III learnset
+Loudred (Pokémon)/Generation III learnset
+Exploud (Pokémon)/Generation III learnset
+Makuhita (Pokémon)/Generation III learnset
+Hariyama (Pokémon)/Generation III learnset
+Azurill (Pokémon)/Generation III learnset
+Nosepass (Pokémon)/Generation III learnset
+Skitty (Pokémon)/Generation III learnset
+Delcatty (Pokémon)/Generation III learnset
+Sableye (Pokémon)/Generation III learnset
+Mawile (Pokémon)/Generation III learnset
+Aron (Pokémon)/Generation III learnset
+Lairon (Pokémon)/Generation III learnset
+Aggron (Pokémon)/Generation III learnset
+Meditite (Pokémon)/Generation III learnset
+Medicham (Pokémon)/Generation III learnset
+Electrike (Pokémon)/Generation III learnset
+Manectric (Pokémon)/Generation III learnset
+Plusle (Pokémon)/Generation III learnset
+Minun (Pokémon)/Generation III learnset
+Volbeat (Pokémon)/Generation III learnset
+Illumise (Pokémon)/Generation III learnset
+Roselia (Pokémon)/Generation III learnset
+Gulpin (Pokémon)/Generation III learnset
+Swalot (Pokémon)/Generation III learnset
+Carvanha (Pokémon)/Generation III learnset
+Sharpedo (Pokémon)/Generation III learnset
+Wailmer (Pokémon)/Generation III learnset
+Wailord (Pokémon)/Generation III learnset
+Numel (Pokémon)/Generation III learnset
+Camerupt (Pokémon)/Generation III learnset
+Torkoal (Pokémon)/Generation III learnset
+Spoink (Pokémon)/Generation III learnset
+Grumpig (Pokémon)/Generation III learnset
+Spinda (Pokémon)/Generation III learnset
+Trapinch (Pokémon)/Generation III learnset
+Vibrava (Pokémon)/Generation III learnset
+Flygon (Pokémon)/Generation III learnset
+Cacnea (Pokémon)/Generation III learnset
+Cacturne (Pokémon)/Generation III learnset
+Swablu (Pokémon)/Generation III learnset
+Altaria (Pokémon)/Generation III learnset
+Zangoose (Pokémon)/Generation III learnset
+Seviper (Pokémon)/Generation III learnset
+Lunatone (Pokémon)/Generation III learnset
+Solrock (Pokémon)/Generation III learnset
+Barboach (Pokémon)/Generation III learnset
+Whiscash (Pokémon)/Generation III learnset
+Corphish (Pokémon)/Generation III learnset
+Crawdaunt (Pokémon)/Generation III learnset
+Baltoy (Pokémon)/Generation III learnset
+Claydol (Pokémon)/Generation III learnset
+Lileep (Pokémon)/Generation III learnset
+Cradily (Pokémon)/Generation III learnset
+Anorith (Pokémon)/Generation III learnset
+Armaldo (Pokémon)/Generation III learnset
+Feebas (Pokémon)/Generation III learnset
+Milotic (Pokémon)/Generation III learnset
+Castform (Pokémon)/Generation III learnset
+Kecleon (Pokémon)/Generation III learnset
+Shuppet (Pokémon)/Generation III learnset
+Banette (Pokémon)/Generation III learnset
+Duskull (Pokémon)/Generation III learnset
+Dusclops (Pokémon)/Generation III learnset
+Tropius (Pokémon)/Generation III learnset
+Chimecho (Pokémon)/Generation III learnset
+Absol (Pokémon)/Generation III learnset
+Wynaut (Pokémon)/Generation III learnset
+Snorunt (Pokémon)/Generation III learnset
+Glalie (Pokémon)/Generation III learnset
+Spheal (Pokémon)/Generation III learnset
+Sealeo (Pokémon)/Generation III learnset
+Walrein (Pokémon)/Generation III learnset
+Clamperl (Pokémon)/Generation III learnset
+Huntail (Pokémon)/Generation III learnset
+Gorebyss (Pokémon)/Generation III learnset
+Relicanth (Pokémon)/Generation III learnset
+Luvdisc (Pokémon)/Generation III learnset
+Bagon (Pokémon)/Generation III learnset
+Shelgon (Pokémon)/Generation III learnset
+Salamence (Pokémon)/Generation III learnset
+Beldum (Pokémon)/Generation III learnset
+Metang (Pokémon)/Generation III learnset
+Metagross (Pokémon)/Generation III learnset
+Regirock (Pokémon)/Generation III learnset
+Regice (Pokémon)/Generation III learnset
+Registeel (Pokémon)/Generation III learnset
+Latias (Pokémon)/Generation III learnset
+Latios (Pokémon)/Generation III learnset
+Kyogre (Pokémon)/Generation III learnset
+Groudon (Pokémon)/Generation III learnset
+Rayquaza (Pokémon)/Generation III learnset
+Jirachi (Pokémon)/Generation III learnset
+Deoxys (Pokémon)/Generation III learnset
+Pound (move)
+Karate Chop (move)
+Double Slap (move)
+Comet Punch (move)
+Mega Punch (move)
+Pay Day (move)
+Fire Punch (move)
+Ice Punch (move)
+Thunder Punch (move)
+Scratch (move)
+Vise Grip (move)
+Guillotine (move)
+Razor Wind (move)
+Swords Dance (move)
+Cut (move)
+Gust (move)
+Wing Attack (move)
+Whirlwind (move)
+Fly (move)
+Bind (move)
+Slam (move)
+Vine Whip (move)
+Stomp (move)
+Double Kick (move)
+Mega Kick (move)
+Jump Kick (move)
+Rolling Kick (move)
+Sand Attack (move)
+Headbutt (move)
+Horn Attack (move)
+Fury Attack (move)
+Horn Drill (move)
+Tackle (move)
+Body Slam (move)
+Wrap (move)
+Take Down (move)
+Thrash (move)
+Double-Edge (move)
+Tail Whip (move)
+Poison Sting (move)
+Twineedle (move)
+Pin Missile (move)
+Leer (move)
+Bite (move)
+Growl (move)
+Roar (move)
+Sing (move)
+Supersonic (move)
+Sonic Boom (move)
+Disable (move)
+Acid (move)
+Ember (move)
+Flamethrower (move)
+Mist (move)
+Water Gun (move)
+Hydro Pump (move)
+Surf (move)
+Ice Beam (move)
+Blizzard (move)
+Psybeam (move)
+Bubble Beam (move)
+Aurora Beam (move)
+Hyper Beam (move)
+Peck (move)
+Drill Peck (move)
+Submission (move)
+Low Kick (move)
+Counter (move)
+Seismic Toss (move)
+Strength (move)
+Absorb (move)
+Mega Drain (move)
+Leech Seed (move)
+Growth (move)
+Razor Leaf (move)
+Solar Beam (move)
+Poison Powder (move)
+Stun Spore (move)
+Sleep Powder (move)
+Petal Dance (move)
+String Shot (move)
+Dragon Rage (move)
+Fire Spin (move)
+Thunder Shock (move)
+Thunderbolt (move)
+Thunder Wave (move)
+Thunder (move)
+Rock Throw (move)
+Earthquake (move)
+Fissure (move)
+Dig (move)
+Toxic (move)
+Confusion (move)
+Psychic (move)
+Hypnosis (move)
+Meditate (move)
+Agility (move)
+Quick Attack (move)
+Rage (move)
+Teleport (move)
+Night Shade (move)
+Mimic (move)
+Screech (move)
+Double Team (move)
+Recover (move)
+Harden (move)
+Minimize (move)
+Smokescreen (move)
+Confuse Ray (move)
+Withdraw (move)
+Defense Curl (move)
+Barrier (move)
+Light Screen (move)
+Haze (move)
+Reflect (move)
+Focus Energy (move)
+Bide (move)
+Metronome (move)
+Mirror Move (move)
+Self-Destruct (move)
+Egg Bomb (move)
+Lick (move)
+Smog (move)
+Sludge (move)
+Bone Club (move)
+Fire Blast (move)
+Waterfall (move)
+Clamp (move)
+Swift (move)
+Skull Bash (move)
+Spike Cannon (move)
+Constrict (move)
+Amnesia (move)
+Kinesis (move)
+Soft-Boiled (move)
+High Jump Kick (move)
+Glare (move)
+Dream Eater (move)
+Poison Gas (move)
+Barrage (move)
+Leech Life (move)
+Lovely Kiss (move)
+Sky Attack (move)
+Transform (move)
+Bubble (move)
+Dizzy Punch (move)
+Spore (move)
+Flash (move)
+Psywave (move)
+Splash (move)
+Acid Armor (move)
+Crabhammer (move)
+Explosion (move)
+Fury Swipes (move)
+Bonemerang (move)
+Rest (move)
+Rock Slide (move)
+Hyper Fang (move)
+Sharpen (move)
+Conversion (move)
+Tri Attack (move)
+Super Fang (move)
+Slash (move)
+Substitute (move)
+Struggle (move)
+Sketch (move)
+Triple Kick (move)
+Thief (move)
+Spider Web (move)
+Mind Reader (move)
+Nightmare (move)
+Flame Wheel (move)
+Snore (move)
+Curse (move)
+Flail (move)
+Conversion 2 (move)
+Aeroblast (move)
+Cotton Spore (move)
+Reversal (move)
+Spite (move)
+Powder Snow (move)
+Protect (move)
+Mach Punch (move)
+Scary Face (move)
+Feint Attack (move)
+Sweet Kiss (move)
+Belly Drum (move)
+Sludge Bomb (move)
+Mud-Slap (move)
+Octazooka (move)
+Spikes (move)
+Zap Cannon (move)
+Foresight (move)
+Destiny Bond (move)
+Perish Song (move)
+Icy Wind (move)
+Detect (move)
+Bone Rush (move)
+Lock-On (move)
+Outrage (move)
+Sandstorm (move)
+Giga Drain (move)
+Endure (move)
+Charm (move)
+Rollout (move)
+False Swipe (move)
+Swagger (move)
+Milk Drink (move)
+Spark (move)
+Fury Cutter (move)
+Steel Wing (move)
+Mean Look (move)
+Attract (move)
+Sleep Talk (move)
+Heal Bell (move)
+Return (move)
+Present (move)
+Frustration (move)
+Safeguard (move)
+Pain Split (move)
+Sacred Fire (move)
+Magnitude (move)
+Dynamic Punch (move)
+Megahorn (move)
+Dragon Breath (move)
+Baton Pass (move)
+Encore (move)
+Pursuit (move)
+Rapid Spin (move)
+Sweet Scent (move)
+Iron Tail (move)
+Metal Claw (move)
+Vital Throw (move)
+Morning Sun (move)
+Synthesis (move)
+Moonlight (move)
+Hidden Power (move)
+Cross Chop (move)
+Twister (move)
+Rain Dance (move)
+Sunny Day (move)
+Crunch (move)
+Mirror Coat (move)
+Psych Up (move)
+Extreme Speed (move)
+Ancient Power (move)
+Shadow Ball (move)
+Future Sight (move)
+Rock Smash (move)
+Whirlpool (move)
+Beat Up (move)
+Fake Out (move)
+Uproar (move)
+Stockpile (move)
+Spit Up (move)
+Swallow (move)
+Heat Wave (move)
+Hail (move)
+Torment (move)
+Flatter (move)
+Will-O-Wisp (move)
+Memento (move)
+Facade (move)
+Focus Punch (move)
+Smelling Salts (move)
+Follow Me (move)
+Nature Power (move)
+Charge (move)
+Taunt (move)
+Helping Hand (move)
+Trick (move)
+Role Play (move)
+Wish (move)
+Assist (move)
+Ingrain (move)
+Superpower (move)
+Magic Coat (move)
+Recycle (move)
+Revenge (move)
+Brick Break (move)
+Yawn (move)
+Knock Off (move)
+Endeavor (move)
+Eruption (move)
+Skill Swap (move)
+Imprison (move)
+Refresh (move)
+Grudge (move)
+Snatch (move)
+Secret Power (move)
+Dive (move)
+Arm Thrust (move)
+Camouflage (move)
+Tail Glow (move)
+Luster Purge (move)
+Mist Ball (move)
+Feather Dance (move)
+Teeter Dance (move)
+Blaze Kick (move)
+Mud Sport (move)
+Ice Ball (move)
+Needle Arm (move)
+Slack Off (move)
+Hyper Voice (move)
+Poison Fang (move)
+Crush Claw (move)
+Blast Burn (move)
+Hydro Cannon (move)
+Meteor Mash (move)
+Astonish (move)
+Weather Ball (move)
+Aromatherapy (move)
+Fake Tears (move)
+Air Cutter (move)
+Overheat (move)
+Odor Sleuth (move)
+Rock Tomb (move)
+Silver Wind (move)
+Metal Sound (move)
+Grass Whistle (move)
+Tickle (move)
+Cosmic Power (move)
+Water Spout (move)
+Signal Beam (move)
+Shadow Punch (move)
+Extrasensory (move)
+Sky Uppercut (move)
+Sand Tomb (move)
+Sheer Cold (move)
+Muddy Water (move)
+Bullet Seed (move)
+Aerial Ace (move)
+Icicle Spear (move)
+Iron Defense (move)
+Block (move)
+Howl (move)
+Dragon Claw (move)
+Frenzy Plant (move)
+Bulk Up (move)
+Bounce (move)
+Mud Shot (move)
+Poison Tail (move)
+Covet (move)
+Volt Tackle (move)
+Magical Leaf (move)
+Water Sport (move)
+Calm Mind (move)
+Leaf Blade (move)
+Dragon Dance (move)
+Rock Blast (move)
+Shock Wave (move)
+Water Pulse (move)
+Doom Desire (move)
+Psycho Boost (move)
+Stench (Ability)
+Drizzle (Ability)
+Speed Boost (Ability)
+Battle Armor (Ability)
+Sturdy (Ability)
+Damp (Ability)
+Limber (Ability)
+Sand Veil (Ability)
+Static (Ability)
+Volt Absorb (Ability)
+Water Absorb (Ability)
+Oblivious (Ability)
+Cloud Nine (Ability)
+Compound Eyes (Ability)
+Insomnia (Ability)
+Color Change (Ability)
+Immunity (Ability)
+Flash Fire (Ability)
+Shield Dust (Ability)
+Own Tempo (Ability)
+Suction Cups (Ability)
+Intimidate (Ability)
+Shadow Tag (Ability)
+Rough Skin (Ability)
+Wonder Guard (Ability)
+Levitate (Ability)
+Effect Spore (Ability)
+Synchronize (Ability)
+Clear Body (Ability)
+Natural Cure (Ability)
+Lightning Rod (Ability)
+Serene Grace (Ability)
+Swift Swim (Ability)
+Chlorophyll (Ability)
+Illuminate (Ability)
+Trace (Ability)
+Huge Power (Ability)
+Poison Point (Ability)
+Inner Focus (Ability)
+Magma Armor (Ability)
+Water Veil (Ability)
+Magnet Pull (Ability)
+Soundproof (Ability)
+Rain Dish (Ability)
+Sand Stream (Ability)
+Pressure (Ability)
+Thick Fat (Ability)
+Early Bird (Ability)
+Flame Body (Ability)
+Run Away (Ability)
+Keen Eye (Ability)
+Hyper Cutter (Ability)
+Pickup (Ability)
+Truant (Ability)
+Hustle (Ability)
+Cute Charm (Ability)
+Plus (Ability)
+Minus (Ability)
+Forecast (Ability)
+Sticky Hold (Ability)
+Shed Skin (Ability)
+Guts (Ability)
+Marvel Scale (Ability)
+Liquid Ooze (Ability)
+Overgrow (Ability)
+Blaze (Ability)
+Torrent (Ability)
+Swarm (Ability)
+Rock Head (Ability)
+Drought (Ability)
+Arena Trap (Ability)
+Vital Spirit (Ability)
+White Smoke (Ability)
+Pure Power (Ability)
+Shell Armor (Ability)
+Air Lock (Ability)

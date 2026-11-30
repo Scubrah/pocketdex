@@ -1,0 +1,40 @@
+import { chromium } from 'playwright-core';
+const BASE = 'http://localhost:8765/', OUT = '/workspace/pokedex-app/screenshots-review/design-v2/';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, colorScheme: 'dark', isMobile: true, hasTouch: true });
+const page = await ctx.newPage(); const errors = [];
+page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+await page.goto(BASE);
+await page.waitForFunction(async () => (await navigator.serviceWorker.ready).active?.state === 'activated');
+const nCached = await page.evaluate(async () => (await (await caches.open((await caches.keys())[0])).keys()).length);
+console.log('cached entries:', nCached);
+await ctx.setOffline(true); const ext = []; const failed = [];
+page.on('request', r => !r.url().startsWith(BASE) && ext.push(r.url())); page.on('requestfailed', r => failed.push(r.url()));
+await page.reload(); await page.waitForSelector('#pl li');
+const go = async (h, sel) => { await page.evaluate(h => location.hash = h, h); await page.waitForSelector(sel); await page.waitForTimeout(300); };
+const jump = async id => { await page.evaluate(id => { const el = document.getElementById(id); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 60); }, id); await page.waitForTimeout(300); };
+const locHref = async (reg, name) => { await go('#/locations', '#ll li'); await page.click(`#rg [data-r="${reg}"]`); return page.evaluate(n => [...document.querySelectorAll('#ll a')].find(a => a.querySelector('.nm').textContent === n)?.getAttribute('href'), name); };
+// 1 Route 111 Emerald with map
+let h = await locHref(3, 'Route 111'); await go(h, '#lt table'); await page.click('#vg [data-v="9"]'); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+await page.screenshot({ path: OUT + '1-route111-emerald-map.png' });
+await page.evaluate(() => window.scrollTo(0, document.getElementById('lt').getBoundingClientRect().top + scrollY - 120)); await page.waitForTimeout(200);
+await page.screenshot({ path: OUT + '2-route111-emerald-encounters-RSE-badges.png' });
+await page.click('.lmap'); await page.waitForTimeout(500); await page.screenshot({ path: OUT + '3-route111-map-fullscreen.png' });
+await page.goBack(); await page.waitForTimeout(300);
+// Kanto location
+h = await locHref(1, 'Route 1'); await go(h, '#lt table'); await page.click('#vg [data-v="10"]'); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400); await page.screenshot({ path: OUT + '4-kanto-route1-firered-map.png' });
+h = await locHref(1, 'Mt. Moon'); await go(h, '#lt table'); await page.screenshot({ path: OUT + '5-kanto-mt-moon-map.png' });
+// Vibrava locations -> Trapinch link
+await go('#/p/329', '#lt table'); await jump('s-loc'); await page.screenshot({ path: OUT + '6-vibrava-locations-trapinch-link.png' });
+await page.click('#s-loc ~ table a[href="#/p/328"]'); await page.waitForSelector('#ibox'); await page.waitForTimeout(300);
+console.log('clicked Trapinch link ->', await page.evaluate(() => location.hash + ' ' + document.querySelector('#ibox .head b').textContent));
+await jump('s-loc'); await page.screenshot({ path: OUT + '7-trapinch-locations.png' });
+await page.goBack(); await page.waitForTimeout(400); console.log('back ->', await page.evaluate(() => location.hash));
+await go('#/p/25', '#lt table'); await page.screenshot({ path: OUT + '8-pikachu-top-no-catch-rate.png' });
+await jump('s-evo'); await page.screenshot({ path: OUT + '9-pikachu-evolution-item-link.png' });
+await go('#/i/83', '.ibox'); await page.screenshot({ path: OUT + '10-item-thunder-stone.png' });
+await go('#/eg/' + encodeURIComponent('Field'), '.ibox');
+for (const x of ['#/moves', '#/m/53', '#/abilities', '#/a/26', '#/types', '#/t/17', '#/p/151', '#/p/10001', '#/about', '#/locations']) await go(x, 'main h2, main table, main .ibox, main ul');
+const missingMaps = await page.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src));
+console.log('errors:', errors.length ? errors : 'none'); console.log('non-origin requests:', ext.length ? ext : 'none'); console.log('failed requests offline:', failed.length ? failed : 'none');
+await browser.close();

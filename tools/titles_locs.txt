@@ -1,0 +1,369 @@
+Altering Cave
+Altering Cave (Kanto)
+Berry Forest
+Berry Forest (Kanto)
+Birth Island
+Birth Island (Kanto)
+Bond Bridge
+Bond Bridge (Kanto)
+Canyon Entrance
+Canyon Entrance (Kanto)
+Cape Brink
+Cape Brink (Kanto)
+Celadon City
+Celadon City (Kanto)
+Cerulean Cave
+Cerulean Cave (Kanto)
+Cerulean City
+Cerulean City (Kanto)
+Cinnabar Island
+Cinnabar Island (Kanto)
+Diglett's Cave
+Diglett's Cave (Kanto)
+Dilford Chamber
+Dilford Chamber (Kanto)
+Five Island
+Five Island (Kanto)
+Five Isle Meadow
+Five Isle Meadow (Kanto)
+Four Island
+Four Island (Kanto)
+Fuchsia City
+Fuchsia City (Kanto)
+Green Path
+Green Path (Kanto)
+Icefall Cave
+Icefall Cave (Kanto)
+Kanto Pokecenter
+Kanto Pokecenter (Kanto)
+Kanto Power Plant
+Kanto Power Plant (Kanto)
+Kanto Underground Path
+Kanto Underground Path (Kanto)
+Kindle Road
+Kindle Road (Kanto)
+Liptoo Chamber
+Liptoo Chamber (Kanto)
+Lost Cave
+Lost Cave (Kanto)
+Memorial Pillar
+Memorial Pillar (Kanto)
+Monean Chamber
+Monean Chamber (Kanto)
+Mt. Ember
+Mt. Ember (Kanto)
+Mt. Moon
+Mt. Moon (Kanto)
+Navel Rock
+Navel Rock (Kanto)
+One Island
+One Island (Kanto)
+Outcast Island
+Outcast Island (Kanto)
+Pallet Town
+Pallet Town (Kanto)
+Pattern Bush
+Pattern Bush (Kanto)
+Pewter City
+Pewter City (Kanto)
+Pokémon Mansion
+Pokémon Mansion (Kanto)
+Pokémon Tower
+Pokémon Tower (Kanto)
+Resort Gorgeous
+Resort Gorgeous (Kanto)
+Rixy Chamber
+Rixy Chamber (Kanto)
+Rock Tunnel
+Rock Tunnel (Kanto)
+Kanto Route 1
+Kanto Route 10
+Kanto Route 11
+Kanto Route 12
+Kanto Route 13
+Kanto Route 14
+Kanto Route 15
+Kanto Route 16
+Kanto Route 17
+Kanto Route 18
+Kanto Route 2
+Kanto Route 22
+Kanto Route 23
+Kanto Route 24
+Kanto Route 25
+Kanto Route 26
+Kanto Route 27
+Kanto Route 28
+Kanto Route 3
+Kanto Route 4
+Kanto Route 5
+Kanto Route 6
+Kanto Route 7
+Kanto Route 8
+Kanto Route 9
+Ruin Valley
+Ruin Valley (Kanto)
+S.S. Anne
+S.S. Anne (Kanto)
+Safari Zone
+Safari Zone (Kanto)
+Saffron City
+Saffron City (Kanto)
+Scufib Chamber
+Scufib Chamber (Kanto)
+Kanto Route 19
+Kanto Route 20
+Kanto Route 21
+Seafoam Islands
+Seafoam Islands (Kanto)
+Sevault Canyon
+Sevault Canyon (Kanto)
+Tanoby Ruins
+Tanoby Ruins (Kanto)
+Three Isle Port
+Three Isle Port (Kanto)
+Trainer Tower
+Trainer Tower (Kanto)
+Treasure Beach
+Treasure Beach (Kanto)
+Vermilion City
+Vermilion City (Kanto)
+Viapos Chamber
+Viapos Chamber (Kanto)
+Victory Road
+Victory Road (Kanto)
+Viridian City
+Viridian City (Kanto)
+Viridian Forest
+Viridian Forest (Kanto)
+Water Labyrinth
+Water Labyrinth (Kanto)
+Water Path
+Water Path (Kanto)
+Weepth Chamber
+Weepth Chamber (Kanto)
+Azalea Town
+Azalea Town (Johto)
+Bell Tower
+Bell Tower (Johto)
+Blackthorn City
+Blackthorn City (Johto)
+Burned Tower
+Burned Tower (Johto)
+Cherrygrove City
+Cherrygrove City (Johto)
+Cianwood City
+Cianwood City (Johto)
+Dark Cave
+Dark Cave (Johto)
+Dragon's Den
+Dragon's Den (Johto)
+Ecruteak City
+Ecruteak City (Johto)
+Goldenrod City
+Goldenrod City (Johto)
+Ice Path
+Ice Path (Johto)
+Ilex Forest
+Ilex Forest (Johto)
+Lake of Rage
+Lake of Rage (Johto)
+Mt. Mortar
+Mt. Mortar (Johto)
+Mt. Silver
+Mt. Silver (Johto)
+National Park
+National Park (Johto)
+New Bark Town
+New Bark Town (Johto)
+Olivine City
+Olivine City (Johto)
+Johto Route 29
+Johto Route 30
+Johto Route 31
+Johto Route 32
+Johto Route 33
+Johto Route 34
+Johto Route 35
+Johto Route 36
+Johto Route 37
+Johto Route 38
+Johto Route 39
+Johto Route 42
+Johto Route 43
+Johto Route 44
+Johto Route 45
+Johto Route 46
+Ruins of Alph
+Ruins of Alph (Johto)
+Johto Route 40
+Johto Route 41
+Slowpoke Well
+Slowpoke Well (Johto)
+Sprout Tower
+Sprout Tower (Johto)
+Team Rocket HQ
+Team Rocket HQ (Johto)
+Tohjo Falls
+Tohjo Falls (Johto)
+Union Cave
+Union Cave (Johto)
+Violet City
+Violet City (Johto)
+Whirl Islands
+Whirl Islands (Johto)
+Abandoned Ship
+Abandoned Ship (Hoenn)
+Altering Cave (Hoenn)
+Ancient Tomb
+Ancient Tomb (Hoenn)
+Artisan Cave
+Artisan Cave (Hoenn)
+Cave of Origin
+Cave of Origin (Hoenn)
+Desert Ruins
+Desert Ruins (Hoenn)
+Desert Underpass
+Desert Underpass (Hoenn)
+Dewford Town
+Dewford Town (Hoenn)
+Ever Grande City
+Ever Grande City (Hoenn)
+Faraway Island
+Faraway Island (Hoenn)
+Fiery Path
+Fiery Path (Hoenn)
+Fortree City
+Fortree City (Hoenn)
+Granite Cave
+Granite Cave (Hoenn)
+Hoenn Battle Frontier
+Hoenn Battle Frontier (Hoenn)
+Hoenn Pokecenter
+Hoenn Pokecenter (Hoenn)
+Island Cave
+Island Cave (Hoenn)
+Jagged Pass
+Jagged Pass (Hoenn)
+Lavaridge Town
+Lavaridge Town (Hoenn)
+Lilycove City
+Lilycove City (Hoenn)
+Littleroot Town
+Littleroot Town (Hoenn)
+Magma Hideout
+Magma Hideout (Hoenn)
+Marine Cave
+Marine Cave (Hoenn)
+Meteor Falls
+Meteor Falls (Hoenn)
+Mirage Island
+Mirage Island (Hoenn)
+Mirage Tower
+Mirage Tower (Hoenn)
+Mossdeep City
+Mossdeep City (Hoenn)
+Mt. Pyre
+Mt. Pyre (Hoenn)
+New Mauville
+New Mauville (Hoenn)
+Pacifidlog Town
+Pacifidlog Town (Hoenn)
+Petalburg City
+Petalburg City (Hoenn)
+Petalburg Woods
+Petalburg Woods (Hoenn)
+Hoenn Route 101
+Hoenn Route 102
+Hoenn Route 103
+Hoenn Route 104
+Hoenn Route 105
+Hoenn Route 106
+Hoenn Route 107
+Hoenn Route 108
+Hoenn Route 109
+Hoenn Route 110
+Hoenn Route 111
+Hoenn Route 112
+Hoenn Route 113
+Hoenn Route 114
+Hoenn Route 115
+Hoenn Route 116
+Hoenn Route 117
+Hoenn Route 118
+Hoenn Route 119
+Hoenn Route 120
+Hoenn Route 121
+Hoenn Route 122
+Hoenn Route 123
+Hoenn Route 124
+Hoenn Route 125
+Hoenn Route 126
+Hoenn Route 127
+Hoenn Route 128
+Hoenn Route 129
+Hoenn Route 130
+Hoenn Route 131
+Hoenn Route 132
+Hoenn Route 133
+Hoenn Route 134
+Rustboro City
+Rustboro City (Hoenn)
+Rusturf Tunnel
+Rusturf Tunnel (Hoenn)
+Safari Zone (Hoenn)
+Seafloor Cavern
+Seafloor Cavern (Hoenn)
+Shoal Cave
+Shoal Cave (Hoenn)
+Sky Pillar
+Sky Pillar (Hoenn)
+Slateport City
+Slateport City (Hoenn)
+Sootopolis City
+Sootopolis City (Hoenn)
+Southern Island
+Southern Island (Hoenn)
+Team Aqua Hideout
+Team Aqua Hideout (Hoenn)
+Team Magma Hideout
+Team Magma Hideout (Hoenn)
+Terra Cave
+Terra Cave (Hoenn)
+Victory Road (Hoenn)
+Agate Village
+Agate Village (Orre)
+Cipher Key Lair
+Cipher Key Lair (Orre)
+Cipher Lab
+Cipher Lab (Orre)
+Citadark Isle
+Citadark Isle (Orre)
+Gateon Port
+Gateon Port (Orre)
+Mt. Battle
+Mt. Battle (Orre)
+ONBS
+ONBS (Orre)
+Outskirt Stand
+Outskirt Stand (Orre)
+Phenac City
+Phenac City (Orre)
+Poké Spot
+Poké Spot (Orre)
+Pokémon HQ Lab
+Pokémon HQ Lab (Orre)
+Pyrite Bldg
+Pyrite Bldg (Orre)
+Pyrite Cave
+Pyrite Cave (Orre)
+Pyrite Town
+Pyrite Town (Orre)
+Realgam Tower
+Realgam Tower (Orre)
+Shadow Pokémon Lab
+Shadow Pokémon Lab (Orre)
+Snagem Hideout
+Snagem Hideout (Orre)
+The Under
+The Under (Orre)

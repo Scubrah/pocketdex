@@ -1,0 +1,8 @@
+raw/
+raw-bulbapedia/
+raw-maps/
+reference/
+screenshots-review/
+node_modules/
+__pycache__/
+*.pyc
