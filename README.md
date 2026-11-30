@@ -42,3 +42,23 @@ tools/bp_common.py (version detection, wikitable rowspan/colspan, subpage -> loc
 Shop version rules: a shop is kept only when its title, the intro paragraph of its section, or a heading
 names a Gen I–III game (or the page is Gen-III-only, e.g. Mauville Game Corner / Trainer Hill; Sevii and Orre
 pages default to their games). This keeps ORAS/HGSS/LGPE-only shops out.
+
+## Deploy / update (GitHub Pages)
+
+Live: https://scubrah.github.io/pocketdex/ — repo: https://github.com/Scubrah/pocketdex
+
+Only `site/` is published, by `.github/workflows/pages.yml` (upload-pages-artifact `path: site` → deploy-pages)
+on every push to `main`. All app paths are relative, so it works under the `/pocketdex/` subpath;
+`site/.nojekyll` disables Jekyll. Raw caches, reference images and screenshots are git-ignored.
+
+To update:
+
+1. Rebuild whatever changed (see pipeline above), then **always** `python3 tools/build_sw.py`.
+   The cache name is a content hash, so any change to site/ gives a new cache and phones pick it up.
+2. `python3 tools/validate.py && python3 tools/validate_places.py` (optionally the local offline tests).
+3. `git add -A && git commit -m "..." && git push` — the Pages workflow deploys in ~30 s
+   (`gh run watch -R Scubrah/pocketdex`).
+4. Check live: `node tools/test/live-offline.mjs` (loads live URL, waits for the SW, goes offline, browses).
+
+On the iPhone: open the app from the Home Screen icon while online once after an update; the new service
+worker installs in the background and takes over on the next launch.

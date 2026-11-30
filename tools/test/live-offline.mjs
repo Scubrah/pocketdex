@@ -1,0 +1,28 @@
+// Live GitHub Pages check: load online, wait for SW precache, go offline, reload, browse a Pokémon and a place.
+import { chromium } from 'playwright-core';
+const BASE = process.env.BASE || 'https://scubrah.github.io/pocketdex/';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'dark', isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+await page.goto(BASE);
+await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 180000, polling: 1000 });
+const info = await page.evaluate(async () => { const ks = await caches.keys(); const c = await caches.open(ks[0]); return { cache: ks[0], n: (await c.keys()).length, scope: (await navigator.serviceWorker.ready).scope }; });
+console.log('sw:', JSON.stringify(info));
+await ctx.setOffline(true);
+const failed = []; page.on('requestfailed', r => failed.push(r.url()));
+await page.reload(); await page.waitForSelector('#pl li', { timeout: 15000 });
+console.log('offline list rows:', await page.locator('#pl li').count());
+await page.evaluate(() => location.hash = '#/p/330'); await page.waitForSelector('#lt table', { timeout: 10000 });
+console.log('pokemon page:', await page.locator('#title').textContent());
+await page.evaluate(() => location.hash = '#/locations'); await page.waitForSelector('#ll li');
+const href = await page.evaluate(() => { document.querySelector('#rg [data-r="3"]')?.click(); return [...document.querySelectorAll('#ll a')].find(a => a.textContent.startsWith('Petalburg'))?.getAttribute('href'); });
+await page.evaluate(h => location.hash = h, href); await page.waitForSelector('.gymcard', { timeout: 10000 });
+console.log('place page:', await page.locator('#title').textContent());
+await page.waitForTimeout(500);
+await page.screenshot({ path: '/workspace/pokedex-app/screenshots-review/live-offline.png' });
+const imgs = await page.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src));
+console.log('broken images:', imgs.length ? imgs : 'none');
+console.log('failed requests offline:', failed.length ? failed : 'none');
+console.log('errors:', errors.length ? errors : 'none');
+await browser.close();
