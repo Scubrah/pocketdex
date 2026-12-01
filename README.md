@@ -86,3 +86,14 @@ To update:
 
 On the iPhone: open the app from the Home Screen icon while online once after an update; the new service
 worker installs in the background and takes over on the next launch.
+
+## v7 — Cheats tab (Pokémon Emerald)
+- New 6th bottom tab **Cheats** (`#/cheats`), data in `site/data/cheats.json` (loaded on demand, precached by the service worker).
+- Sources (fetched once with a descriptive UA, cached in gitignored `raw-cheats/`):
+  [PokemonCoders](https://www.pokemoncoders.com/pokemon-emerald-cheats/) and
+  [SuperCheats](https://www.supercheats.com/gameboyadvance/pokemon-emerald/13884/important-pokemon-emerald-game/).
+- Build: `python3 tools/cheats_build.py` (uses `tools/cheats_parse_pc.py`). Codes are copied verbatim; nothing is corrected.
+  Identical code blocks on both sites are listed once with both sources credited.
+  Device type = what the source states, else inferred from the code format (marked *).
+- Check: `python3 tools/validate_cheats.py` (every code line must appear verbatim in its credited source).
+- UI test/screenshots: `node tools/test/design-v7.mjs` → `screenshots-review/design-v7/`.

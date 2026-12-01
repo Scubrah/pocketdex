@@ -549,6 +549,75 @@ function aboutView() {
   <p class="dim small" id="swst">Works offline once installed.</p>`;
   if (navigator.serviceWorker?.controller) $('#swst').textContent = 'Offline cache active — works in airplane mode.';
 }
+// ---------- cheats (Pokémon Emerald; codes copied verbatim from the credited sites) ----------
+let CH = null; const chOpen = new Set(); state.chq = '';
+const chType = t => { const by = /\(by format\)/.test(t), base = t.replace(/ \(by format\)/, '');
+  if (base === 'Unknown') return `<span class="cty warn" title="Code length doesn't match a standard format — copied exactly as published">⚠ Unusual length</span>`;
+  const cb = /CodeBreaker/.test(base); return `<span class="cty ${cb ? 'cb' : 'gs'}" title="${by ? 'Not stated by the source; inferred from the code format' : 'Device type as stated by the source'}">${cb ? 'CodeBreaker' : 'GameShark v3 / AR'}${by ? '<sup>*</sup>' : ''}</span>`; };
+const chLink = (n, k) => k.p ? `<a href="#/p/${k.p}">${esc(n)}</a>` : k.i ? `<a href="#/i/${k.i}">${esc(n)}</a>` : k.m ? `<a href="#/m/${k.m}">${esc(n)}</a>` : k.l ? `<a href="#/l/${k.l}">${esc(n)}</a>` : esc(n);
+function chEntries(c, es) {
+  let h = '', ids = [];
+  const flush = () => { if (!ids.length) return; const pk = ids.some(e => e[3].p);
+    h += (pk ? `<p class="dim small idnote">IDs are the game's internal Gen III index (hex) as listed by the source — not the National Pokédex number (they differ from Treecko on).</p>` : '')
+      + wtable([[pk ? 'Index (hex)' : 'ID (hex)', 'mono'], ['Name'], ...(pk ? [['Nat. №', 'n']] : [])], ids.map(e => `<tr><td class="mono">${esc(e[1])}</td><td>${chLink(e[2], e[3])}</td>${pk ? `<td class="n dim">${e[3].p ? pad(e[3].p) : '—'}</td>` : ''}</tr>`), 'idt nosticky'); ids = []; };
+  for (const e of es) {
+    if (e[0] === 'i') { ids.push(e); continue; } flush();
+    if (e[0] === 't') h += `<p class="ctext">${esc(e[1])}</p>`;
+    else h += `<div class="code"><div class="chd">${e[1] ? `<b>${chLink(e[1], e[4])}</b>` : ''}<span class="cmeta"><span class="g" style="background:${GV[9][1]}" title="Pokémon Emerald">E</span>${chType(e[3])}</span></div><div class="cbody"><pre>${e[2].map(esc).join('\n')}</pre><button class="copy" data-code="${esc(e[2].join('\n'))}">Copy</button></div></div>`;
+  }
+  flush(); return h;
+}
+function chMatch(c, q) {
+  if (!q) return null;
+  if (c.t.toLowerCase().includes(q)) return 'all';
+  const qq = q.replace(/\s/g, '');
+  const hit = c.e.filter(e => e[0] === 'c' ? e[1].toLowerCase().includes(q) || e[2].some(l => l.replace(/\s/g, '').toLowerCase().includes(qq)) : e[0] === 'i' ? e[2].toLowerCase().includes(q) || e[1].toLowerCase() === q : false);
+  if (!hit.length) return false;
+  // keep the master code(s) and the template code (with YYY placeholders) visible so a matching ID row is usable
+  return c.e.filter(e => hit.includes(e) || (e[0] === 'c' && (/master/i.test(e[1]) || e[2].some(l => /[XYZ]/i.test(l)))));
+}
+function chCard(c, q, m) {
+  const src = c.src.map(s => `<a href="${CH.sources[s].url}" target="_blank" rel="noopener">${esc(CH.sources[s].name)}</a>`).join(' · ');
+  const tag = c.st === 'community' ? '<span class="ctag com">Community-shared · unverified</span>' : c.st === 'verified' ? '<span class="ctag ver">Marked verified by source</span>' : c.derived ? '<span class="ctag">Index</span>' : '';
+  const n = c.e.filter(e => e[0] !== 't').length, open = chOpen.has(c.id) || (q && Array.isArray(m));
+  const body = !open ? '' : Array.isArray(m) && m.length < n && !chOpen.has(c.id) ? `<p class="dim small">${m.length} of ${n} entries match${m.length > 60 ? ' (first 60 shown)' : ''} · <button class="lnk" data-all="${c.id}">Show all</button></p>${chEntries(c, m.slice(0, 60))}` : chEntries(c, c.e);
+  return `<details class="cheat" data-id="${c.id}" ${open ? 'open' : ''}><summary><span class="ctitle">${esc(c.t)}</span>${c.ty ? chType(c.ty) : ''}${tag}</summary><div class="cin">${body}<p class="dim small csrc">Source: ${src}</p></div></details>`;
+}
+async function cheatsView() {
+  setTitle('Cheats');
+  if (!CH) { $('#app').innerHTML = '<p class="muted">Loading…</p>'; CH = await fetch('data/cheats.json').then(r => r.json()); if (location.hash.split('/')[1] !== 'cheats') return; }
+  const S = CH.sources;
+  $('#app').innerHTML = `<div class="search"><input type="search" id="q" placeholder="Search cheats, Pokémon, items, codes" value="${esc(state.chq)}" autocomplete="off"><div class="count" id="cnt"></div></div>
+  <div class="cwarn"><b>Pokémon Emerald (GBA) cheats.</b> Codes are copied exactly as published by <a href="${S.pc.url}" target="_blank" rel="noopener">PokemonCoders</a> and <a href="${S.sc.url}" target="_blank" rel="noopener">SuperCheats</a>; PocketDex hasn't tested them. Cheats can corrupt your save — <b>back up your .sav first</b>.<details class="cbefore"><summary>Before you use any cheat (from PokemonCoders)</summary><ul>${CH.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details></div>
+  <div id="cl"></div>
+  <h2>Sources</h2><p class="small"><a href="${S.pc.url}" target="_blank" rel="noopener">PokemonCoders — Pokémon Emerald Cheats</a>${S.pc.verified ? ` <span class="dim">(${esc(S.pc.verified)})</span>` : ''}<br><a href="${S.sc.url}" target="_blank" rel="noopener">SuperCheats — Important Pokémon Emerald GameShark Codes</a><br><span class="dim">Codes appearing on both sites are listed once, crediting both. <sup>*</sup> Device type not stated by the source, inferred from the code's format.</span></p>`;
+  const draw = () => {
+    const q = state.chq.trim().toLowerCase(); let tot = 0;
+    $('#cl').innerHTML = CH.cats.map(cat => {
+      const cs = cat.ids.map(i => CH.cheats[i]).map(c => [c, chMatch(c, q)]).filter(([, m]) => !q || m); tot += cs.length;
+      if (!cs.length) return '';
+      return `<details class="ccat" data-k="${cat.k}" ${q || chOpen.has(cat.k) ? 'open' : ''}><summary>${esc(cat.n)} <span class="dim">${cs.length}</span></summary>${cs.map(([c, m]) => chCard(c, q, m)).join('')}</details>`;
+    }).join('') || '<p class="dim">No matches</p>';
+    $('#cnt').textContent = q ? `${tot} matching cheats` : `${CH.cheats.length} cheats in ${CH.cats.filter(c => c.ids.length).length} categories`;
+  };
+  $('#q').oninput = e => { state.chq = e.target.value; draw(); };
+  $('#cl').addEventListener('toggle', e => { const d = e.target;
+    if (d.classList.contains('ccat') && !state.chq) d.open ? chOpen.add(d.dataset.k) : chOpen.delete(d.dataset.k);
+    if (d.classList.contains('cheat')) { const id = +d.dataset.id;
+      if (d.open && !d.querySelector('.code,.ctext,table')) { chOpen.add(id); const c = CH.cheats[id]; d.querySelector('.cin').insertAdjacentHTML('afterbegin', chEntries(c, c.e)); }
+      else if (!d.open && !state.chq) chOpen.delete(id); } }, true);
+  $('#cl').onclick = e => {
+    const a = e.target.closest('[data-all]'); if (a) { const id = +a.dataset.all, d = a.closest('details'); chOpen.add(id); d.outerHTML = chCard(CH.cheats[id], '', null); return; }
+    const b = e.target.closest('button.copy'); if (b) copyCode(b);
+  };
+  draw();
+}
+function copyCode(b) {
+  const t = b.dataset.code, done = ok => { b.textContent = ok ? 'Copied ✓' : 'Select & copy'; b.classList.toggle('ok', ok); clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
+    if (!ok) { const r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector('pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+  const legacy = () => { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(() => done(true), () => done(legacy())); else done(legacy());
+}
 function notFound() { setTitle('Not found'); $('#app').innerHTML = '<p>Not found.</p>'; }
 
 // ---------- router ----------
@@ -557,9 +626,9 @@ function route() {
   scrollPos[lastHash] = window.scrollY; lastHash = location.hash;
   const [, view = '', id] = (location.hash || '#/').split('/');
   $('#app').removeAttribute('style');
-  const R = {'': listView, p: pokeView, moves: movesView, m: moveView, abilities: abilitiesView, a: abilityView, types: typesView, t: typeView, locations: locationsView, l: locationView, about: aboutView, i: itemView, eg: eggView};
+  const R = {'': listView, p: pokeView, moves: movesView, m: moveView, abilities: abilitiesView, a: abilityView, types: typesView, t: typeView, locations: locationsView, l: locationView, about: aboutView, i: itemView, eg: eggView, cheats: cheatsView};
   (R[view] || notFound)(id && decodeURIComponent(id));
-  const tab = {'': '#/', p: '#/', moves: '#/moves', m: '#/moves', abilities: '#/abilities', a: '#/abilities', types: '#/types', t: '#/types', locations: '#/locations', l: '#/locations'}[view];
+  const tab = {'': '#/', p: '#/', moves: '#/moves', m: '#/moves', abilities: '#/abilities', a: '#/abilities', types: '#/types', t: '#/types', locations: '#/locations', l: '#/locations', cheats: '#/cheats'}[view];
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === tab));
   $('#back').style.visibility = id || view === 'about' ? 'visible' : 'hidden';
   window.scrollTo(0, scrollPos[location.hash] || 0);
