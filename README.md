@@ -58,6 +58,15 @@ pages default to their games). This keeps ORAS/HGSS/LGPE-only shops out.
 - Service worker now precaches with `cache: 'reload'` and the page reloads once when an update takes over.
 - Tests: `node tools/test/design-v5.mjs` (local, offline), `node tools/test/live-offline.mjs` (live URL).
 
+## v6: Pokémon page order, slimmer card, learnset Compare, search select-all
+
+- Pokémon page order: card → Stats → Type effectiveness → Evolution → Game locations → Held items → Learnset → Pokédex entries.
+- Card drops Height/Weight/Shape/Pokédex color; Leveling rate, Base friendship and Base exp. are one "Training" cell next to Breeding.
+- Learnset "Compare" toggle (off by default, remembered for the session via sessionStorage): one column per evolution-family
+  member (branched families included), union of moves, levels / ✓ / —; tables stay sortable and scroll sideways.
+- Search inputs select their text on focus/tap (setTimeout + setSelectionRange, reapplied on the focusing tap's mouseup/touchend for iOS).
+- Test: `node tools/test/design-v6.mjs`.
+
 ## Deploy / update (GitHub Pages)
 
 Live: https://scubrah.github.io/pocketdex/ — repo: https://github.com/Scubrah/pocketdex

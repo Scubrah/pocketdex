@@ -17,7 +17,7 @@ const LGAME = {E:'Emerald',FRLG:'FireRed/LeafGreen',RS:'Ruby/Sapphire'};
 const REG = {1:['Kanto','#B03A2E'],2:['Johto','#A8862A'],3:['Hoenn','#2E7D4F'],11:['Orre','#7A5A3A']};
 const ROMAN = ['', 'I', 'II', 'III'];
 let PL = {shops:{}, gyms:{}, league:{}, npcs:{}, poi:{}}, TUTORS = {}, NPCBYPOKE = {}, SHOPITEM = {}, LI = {}, ITEMLOC = {}, MAPS = {}, D, L, E, B, P = {}, MV = {}, AB = {}, TY = {}, LOC = {}, encByPoke = {}, learnIdx = null;
-const scrollPos = {}, state = {q:'', type:'', gen:'', mq:'', mtype:'', mcat:'', lreg:'1', lver:null, lgame:'E', spr:'e'};
+const scrollPos = {}, state = {q:'', type:'', gen:'', mq:'', mtype:'', mcat:'', lreg:'1', lver:null, lgame:'E', spr:'e', cmp: (() => { try { return !!sessionStorage.getItem('pdx-cmp'); } catch { return false; } })()};
 
 let RMAPS = [];
 async function load() {
@@ -80,6 +80,7 @@ function learnIndex() { // moveId -> game -> pid -> [entries]
 }
 const chainOf = sp => { let root = P[sp]; while (root.fr && P[root.fr]) root = P[root.fr]; return root; };
 const kidsOf = id => D.pokemon.filter(x => !x.form && x.fr === id);
+const familyOf = sid => { const out = []; const walk = s => { out.push(s.id); kidsOf(s.id).forEach(walk); }; walk(chainOf(sid)); return out; };
 const lcfirst = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 
 // ---------- Pokédex list ----------
@@ -140,14 +141,8 @@ function infobox(p, sp) {
       ${cell(p.ab.length > 1 ? 'Abilities' : 'Ability', p.ab.map(alink).join('<br>') + '<div class="hint">No Hidden Abilities in Gen III</div>')}
       ${cell('Gender ratio', gender, true)}
       ${cell('Breeding', `<span class="hint">Egg Groups</span><br>${sp.eg.map(eglink).join(' and ') || '—'}<br><span class="hint">Hatch time</span><br>${sp.hc} cycles <span class="hint">(~${(sp.hc * 256).toLocaleString()} steps)</span>`)}
-      ${cell('Height', `${ftin(p.h)}<br>${(p.h / 10).toFixed(1)} m`)}
-      ${cell('Weight', `${(p.w / 4.5359237).toFixed(1)} lbs.<br>${(p.w / 10).toFixed(1)} kg`)}
-      ${cell('Base exp. yield', `${sp.bx ?? '—'} <span class="hint">(Gen V+ value)</span>`)}
-      ${cell('Leveling rate', esc(sp.gw))}
-      ${cell('Base friendship', sp.bh)}
+      ${cell('Training', `<span class="hint">Leveling rate</span><br>${esc(sp.gw)}<br><span class="hint">Base friendship</span><br>${sp.bh}<br><span class="hint">Base exp. yield</span><br>${sp.bx ?? '—'} <span class="hint">(Gen V+)</span>`)}
       ${cell('EV yield', `<b style="color:#fff">Total: ${evt}</b><div class="evchips">${p.evy.map((v, i) => `<span style="--sc:${STATC[i]}" class="${v ? 'on' : ''}"><i>${v}</i>${STATS[i]}</span>`).join('')}</div>`, true)}
-      ${cell('Shape', esc(sp.sh || '—'))}
-      ${cell('Pokédex color', `<span class="swatch" style="background:${({Black:'#333',Blue:'#3b6fd6',Brown:'#8b5a2b',Gray:'#8a8a8a',Green:'#3fa34d',Pink:'#e88aa8',Purple:'#8a4fbf',Red:'#d33c3c',White:'#eee',Yellow:'#e6c229'})[sp.co] || '#555'}"></span> ${esc(sp.co)}`)}
       ${cell('National Pokédex', `#${pad(p.sid)} · Generation ${ROMAN[sp.g]}`, true)}
     </div></div>`;
 }
@@ -224,6 +219,8 @@ function learnSection(p, game) {
   const mcols = [['Move'], ['Type'], ['Cat.', 'c'], ['Pwr.', 'n'], ['Acc.', 'n'], ['PP', 'n']];
   const by = k => rows.filter(r => r[0] === k);
   const tmLabel = x => x > 100 ? 'HM' + String(x - 100).padStart(2, '0') : 'TM' + String(x).padStart(2, '0');
+  const fam = familyOf(p.sid).filter(f => f === p.sid || L[f]?.[game]);
+  if (state.cmp && fam.length > 1) return learnCompare(p, game, fam, mcells, mcols, tmLabel);
   let h = '';
   h += `<h3 id="s-lv">By leveling up</h3>` + wtable([['Lv.', 'n'], ...mcols], by('L').map(r => `<tr><td class="n">${r[1] || '—'}</td>${mcells(r[2])}</tr>`));
   h += `<h3 id="s-tm">By TM/HM</h3>` + wtable([['TM', ''], ...mcols], by('M').sort((a, b) => a[1] - b[1]).map(r => `<tr><td class="n">${tmLabel(r[1])}</td>${mcells(r[2])}</tr>`));
@@ -241,6 +238,32 @@ function learnSection(p, game) {
   h += `<h3 id="s-prior">By a prior Evolution</h3>` + wtable([['From'], ...mcols], prior.map(([pid, r]) => `<tr><td><a class="lnkrow" href="#/p/${pid}">${sprite(pid, 32)}<span>${esc(P[pid].n)}<br><span class="dim small">Lv. ${r[1]}</span></span></a></td>${mcells(r[2])}</tr>`));
   return h + `<div class="dim small">Bold = same-type attack bonus (STAB). Category follows Gen III rules (decided by the move's type).</div>`;
 }
+function learnCompare(p, game, fam, mcells, mcols, tmLabel) {
+  const me = p.id, ids = fam.map(f => f === p.sid ? me : f);
+  const rowsOf = (id, k) => ((id === me ? L[me] : L[id])?.[game] || []).filter(r => r[0] === k);
+  const fh = ids.map(id => [`<span class="fcol${id === me ? ' cur' : ''}" title="${esc(pname(id))}">${sprite(id, 32)}<span>${esc(pname(id))}</span></span>`, 'n fc' + (id === me ? ' cur' : '')]);
+  const cellsFor = (map, id) => `<td class="n fc${id === me ? ' cur' : ''}" data-s="${map[id] == null ? '' : map[id] === '✓' ? 1 : map[id] === 'Evo' ? 0 : parseInt(map[id])}">${map[id] ?? '<span class="dim">—</span>'}</td>`;
+  const table = (k, label, extra) => {
+    const by = {}; // move -> id -> display
+    const order = [];
+    ids.forEach(id => rowsOf(id, k).forEach(r => { const m = r[2]; if (!by[m]) { by[m] = {}; order.push(m); }
+      if (k === 'L') { const lv = r[1] || 0; by[m][id] = by[m][id] == null ? lv : by[m][id] + ', ' + lv; } else by[m][id] = '✓'; }));
+    const key = m => k === 'L' ? Math.min(...ids.map(id => by[m][id] == null ? 999 : parseInt(String(by[m][id])))) + (by[m][me] == null ? 0.5 : 0) : k === 'M' ? (rowsOf(ids.find(id => by[m][id]), 'M').find(r => r[2] === m) || [0, 999])[1] : MV[m].n;
+    order.sort((a, b) => key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0);
+    const tmOf = m => { for (const id of ids) { const r = rowsOf(id, 'M').find(r => r[2] === m); if (r) return r[1]; } return 0; };
+    const cols = [...(k === 'M' ? [['TM', '']] : []), ...fh, ...mcols];
+    const rows = order.map(m => {
+      const disp = {}; ids.forEach(id => disp[id] = by[m][id] == null ? null : (k === 'L' && by[m][id] === 0 ? 'Evo' : by[m][id]));
+      return `<tr>${k === 'M' ? `<td class="n">${tmLabel(tmOf(m))}</td>` : ''}${ids.map(id => cellsFor(disp, id)).join('')}${extra ? extra(m) : mcells(m)}</tr>`; });
+    return `<h3 id="${label[0]}">${label[1]}</h3><div class="cmpwrap">${wtable(cols, rows, 'nosticky cmpt')}</div>`;
+  };
+  const tv = game === 'FRLG' ? 10 : 9;
+  const tutAt = mid => [...new Set((TUTORS[mid] || []).filter(([, n]) => n.v.includes(tv)).map(([lid]) => LOC[lid] ? llink(LOC[lid]) : ''))].join(', ');
+  const tcell = mid => { const t = tutAt(mid); return t ? mcells(mid).replace('</td>', `<div class="inote">Tutor: ${t}</div></td>`) : mcells(mid); };
+  return `<div class="dim small cmpnote">Comparing ${ids.map(id => id === me ? `<b>${esc(pname(id))}</b>` : `<a href="#/p/${id}">${esc(pname(id))}</a>`).join(' · ')} in ${esc(LGAME[game] || game)}. Numbers are levels; ✓ = can learn; — = can't.</div>`
+    + table('L', ['s-lv', 'By leveling up']) + table('M', ['s-tm', 'By TM/HM']) + table('E', ['s-egg', 'By breeding']) + table('T', ['s-tut', 'By tutoring'], tcell)
+    + `<h3 id="s-prior">By a prior Evolution</h3><p class="dim small">Shown side by side above while Compare is on.</p>`;
+}
 function heldItems(p) {
   const hi = p.hi || {}; const vs = Object.keys(hi).map(Number).sort((a, b) => a - b);
   if (!vs.length) return '<p class="dim">This Pokémon is not found holding items in the wild in Generation III games. <span class="small">(Gen I–II held-item data is not included.)</span></p>';
@@ -257,26 +280,29 @@ function pokeView(id) {
   const loc = locationRows(p, sp, MAIN_V), side = locationRows(p, sp, SIDE_V);
   const ev = (B.availability[p.sid] || []).filter(([, t]) => /event/i.test(t));
   const games = Object.keys(L[id] || {}).filter(g => g !== 'XD'); if (!games.includes(state.lgame)) state.lgame = games[0];
-  const toc = [['s-dex', 'Pokédex entries'], ['s-loc', 'Game locations', [['s-side', 'In side games'], ['s-ev', 'In events']]], ['s-held', 'Held items'], ['s-stats', 'Stats', [['s-base', 'Base stats']]], ['s-eff', 'Type effectiveness'],
-    ['s-learn', 'Learnset', [['s-lv', 'By leveling up'], ['s-tm', 'By TM/HM'], ['s-egg', 'By breeding'], ['s-tut', 'By tutoring'], ['s-prior', 'By a prior Evolution']]], ['s-evo', 'Evolution']];
+  const toc = [['s-stats', 'Stats', [['s-base', 'Base stats']]], ['s-eff', 'Type effectiveness'], ['s-evo', 'Evolution'], ['s-loc', 'Game locations', [['s-side', 'In side games'], ['s-ev', 'In events']]], ['s-held', 'Held items'],
+    ['s-learn', 'Learnset', [['s-lv', 'By leveling up'], ['s-tm', 'By TM/HM'], ['s-egg', 'By breeding'], ['s-tut', 'By tutoring'], ['s-prior', 'By a prior Evolution']]], ['s-dex', 'Pokédex entries']];
+  const fam = familyOf(p.sid);
   $('#app').innerHTML = `${infobox(p, sp)}
    <p class="intro">${introText(p, sp)}</p>
    <details class="toc" open><summary><b>Contents</b></summary><ol>${toc.map(([a, t, sub]) => `<li><a data-jump="${a}">${t}</a>${sub ? `<ol>${sub.map(([a2, t2]) => `<li><a data-jump="${a2}">${t2}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol></details>
-   <h2 id="s-dex">Pokédex entries</h2>${dexEntries(sp)}${sp.fd ? `<p class="note">${esc(sp.fd)}</p>` : ''}
+   <h2 id="s-stats">Stats</h2><h3 id="s-base">Base stats</h3>${statsTable(p)}
+   <h2 id="s-eff">Type effectiveness</h2>${effBox(p)}
+   <h2 id="s-evo">Evolution</h2>${evoBox(p)}
    <h2 id="s-loc">Game locations</h2>${loc.html}
    <h3 id="s-side">In side games</h3>${side.html}
    <h3 id="s-ev">In events</h3>${ev.length ? wtable([['Games'], ['Event']], ev.map(([vs, t]) => `<tr><td class="gcell">${vs.map(v => gbadge(VKEY[v])).join('')}</td><td>${esc(t)}</td></tr>`), 'nosticky') + '<div class="dim small">Source: Bulbapedia.</div>' : '<p class="dim">No Generation I–III event data for this Pokémon.</p>'}
    <h2 id="s-held">Held items</h2>${heldItems(p)}
-   <h2 id="s-stats">Stats</h2><h3 id="s-base">Base stats</h3>${statsTable(p)}
-   <h2 id="s-eff">Type effectiveness</h2>${effBox(p)}
-   <h2 id="s-learn">Learnset</h2><div class="seg" id="lg">${games.map(g => `<button data-g="${g}" class="${g === state.lgame ? 'on' : ''}">${LGAME[g] || g}</button>`).join('')}</div><div id="lt"></div>
-   <h2 id="s-evo">Evolution</h2>${evoBox(p)}
+   <h2 id="s-learn" class="lhead">Learnset <label class="cmp${fam.length > 1 ? '' : ' off'}" title="${fam.length > 1 ? 'Show the rest of the evolution family side by side' : 'This Pokémon has no evolution family'}"><input type="checkbox" id="cmp" ${fam.length > 1 && state.cmp ? 'checked' : ''} ${fam.length > 1 ? '' : 'disabled'}><span>Compare</span></label></h2>
+   <div class="seg" id="lg">${games.map(g => `<button data-g="${g}" class="${g === state.lgame ? 'on' : ''}">${LGAME[g] || g}</button>`).join('')}</div><div id="lt"></div>
+   <h2 id="s-dex">Pokédex entries</h2>${dexEntries(sp)}${sp.fd ? `<p class="note">${esc(sp.fd)}</p>` : ''}
    <div class="foot">Data: PokéAPI · Gen III ability text &amp; event data: Bulbapedia (CC BY-NC-SA)</div>`;
   const ib = $('#ibox'); tint(ib, p.t[0], p.t[1]); tint($('#app'), p.t[0], p.t[1]);
   const showSpr = s => { state.spr = s; $('#bigspr').innerHTML = sprite(id, 192, s); $$('#sprseg button').forEach(b => b.classList.toggle('on', b.dataset.s === s)); };
   $('#sprseg').onclick = e => e.target.dataset.s && showSpr(e.target.dataset.s); showSpr(state.spr === 'f' && p.sid > 151 ? 'e' : state.spr);
   const showL = g => { state.lgame = g; $('#lt').innerHTML = learnSection(p, g); $$('#lg button').forEach(b => b.classList.toggle('on', b.dataset.g === g)); };
   $('#lg').onclick = e => e.target.dataset.g && showL(e.target.dataset.g); if (games.length) showL(state.lgame);
+  $('#cmp').onchange = e => { state.cmp = e.target.checked; try { sessionStorage.setItem('pdx-cmp', state.cmp ? '1' : ''); } catch {} if (games.length) showL(state.lgame); };
 }
 
 // ---------- moves ----------
@@ -554,7 +580,7 @@ const TORDER = () => Object.fromEntries(D.types.map((t, i) => [t.n.toLowerCase()
 const CATO = {phys: 0, spec: 1, stat: 2};
 function cellKey(td) {
   if (!td) return null;
-  if (td.dataset.s !== undefined) return isNaN(+td.dataset.s) ? td.dataset.s : +td.dataset.s;
+  if (td.dataset.s !== undefined) return td.dataset.s === '' ? null : isNaN(+td.dataset.s) ? td.dataset.s : +td.dataset.s;
   const t = td.querySelector('.t'); if (t) { const o = TORDER()[t.textContent.trim().toLowerCase()]; if (o !== undefined) return o; }
   const c = td.querySelector('.cat'); if (c) return CATO[c.textContent.trim().toLowerCase()] ?? 9;
   const g = td.querySelector('.gb, .gbadge, [class*="gb"]');
@@ -613,4 +639,13 @@ new MutationObserver(() => enhanceTables($('#app'))).observe($('#app'), {childLi
     lastY = y; ticking = false; };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
   window.addEventListener('hashchange', () => document.body.classList.remove('hdr-off'));
+}
+
+// ---------- search boxes: tapping in selects the previous text so typing replaces it ----------
+{ const selAll = el => { if (!el.value) return; setTimeout(() => { try { el.setSelectionRange(0, el.value.length); } catch { el.select(); } }, 10); };
+  document.addEventListener('focusin', e => { const t = e.target; if (t.matches?.('input[type=search]')) { t.dataset.fresh = '1'; selAll(t); } });
+  // iOS can drop the selection when the tap's mouseup lands; reapply once for the focusing tap only
+  document.addEventListener('mouseup', e => { const t = e.target; if (t.matches?.('input[type=search]') && t.dataset.fresh) { e.preventDefault(); selAll(t); delete t.dataset.fresh; } });
+  document.addEventListener('touchend', e => { const t = e.target; if (t.matches?.('input[type=search]') && t.dataset.fresh) { selAll(t); setTimeout(() => delete t.dataset.fresh, 400); } }, {passive: true});
+  document.addEventListener('focusout', e => { if (e.target.dataset) delete e.target.dataset.fresh; });
 }

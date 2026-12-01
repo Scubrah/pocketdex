@@ -242,3 +242,18 @@ th.sortable.desc::after{content:"▼";font-size:9px;margin-left:2px}
 th.sortable{white-space:normal}
 body.hdr-off .under-search thead th{top:calc(env(safe-area-inset-top) + 112px)}
 th.sortable{text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px}
+
+/* v6: learnset compare */
+h2.lhead{display:flex;align-items:flex-end;gap:8px}
+.cmp{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 13px/1 -apple-system,system-ui,sans-serif;color:var(--fg);padding:5px 10px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);margin-bottom:3px}
+.cmp input{width:16px;height:16px;margin:0;accent-color:var(--red)}
+.cmp.off{opacity:.4}
+.cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table.cmpt{min-width:560px}
+table.cmpt th.fc{padding:3px 2px;min-width:50px;text-align:center}
+.fcol{display:flex;flex-direction:column;align-items:center;color:#fff;font-size:10px;font-weight:600;line-height:1.1}
+.fcol img{width:32px;height:32px}
+th.fc.cur .fcol span{color:#ffd740}
+td.fc{text-align:center}
+td.fc.cur{background:rgba(255,215,64,.08);font-weight:700}
+.cmpnote{margin:4px 2px 6px}
