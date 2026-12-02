@@ -156,7 +156,7 @@ h2{border-bottom-color:color-mix(in srgb,var(--tc) 60%,var(--line2))}
 .sprites figure{margin:0;display:flex;flex-direction:column;align-items:center;background:var(--page);border:1px solid var(--line2);border-radius:10px;padding:6px 8px}
 .sprites figcaption{font-size:11.5px;color:var(--muted)}
 .stats .r{white-space:nowrap}
-.under-search thead th{top:calc(var(--hdr) + 112px)}
+.under-search thead th{top:calc(var(--hdr) + var(--search-h, 112px))}
 
 table.wt thead tr:first-child th:first-child{border-top-left-radius:8px}table.wt thead tr:first-child th:last-child{border-top-right-radius:8px}
 table.wt tbody tr:last-child td:first-child{border-bottom-left-radius:8px}table.wt tbody tr:last-child td:last-child{border-bottom-right-radius:8px}
@@ -240,7 +240,7 @@ th.sortable::after{content:none}
 th.sortable.asc::after{content:"▲";font-size:9px;margin-left:2px}
 th.sortable.desc::after{content:"▼";font-size:9px;margin-left:2px}
 th.sortable{white-space:normal}
-body.hdr-off .under-search thead th{top:calc(env(safe-area-inset-top) + 112px)}
+body.hdr-off .under-search thead th{top:calc(env(safe-area-inset-top) + var(--search-h, 112px))}
 th.sortable{text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px}
 
 /* v6: learnset compare */
@@ -258,7 +258,7 @@ td.fc{text-align:center}
 td.fc.cur{background:rgba(255,215,64,.08);font-weight:700}
 .cmpnote{margin:4px 2px 6px}
 /* v7 cheats */
-nav#tabs a{font-size:10px;min-width:0}
+nav#tabs a{font-size:10.5px;min-width:0}
 .cwarn{background:#2a1f12;border:1px solid #6b4a1e;border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.45;margin:4px 0 10px}
 .cwarn .cbefore summary{color:#e8c48a;margin-top:6px;font-size:13px}.cwarn ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
 details.ccat{border:1px solid var(--line);border-radius:9px;margin:0 0 8px;background:var(--page)}
@@ -285,3 +285,18 @@ button.copy.ok{background:#1f5a34;border-color:#2f7a4a;color:#fff}
 button.lnk{background:none;border:0;padding:0;color:var(--link);font:inherit}
 .csrc{margin:8px 0 0}.idnote{margin:6px 0 2px}
 table.idt{margin:6px 0}table.idt td.mono,table.idt th.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+/* v8 natures + items */
+.search.with-seg .seg{margin:0 0 6px}
+.search .seg{position:sticky;top:0}
+.nneut{display:inline-block;font:600 10px/1.4 -apple-system,system-ui,sans-serif;padding:0 5px;border-radius:4px;background:var(--line);color:var(--muted);vertical-align:middle}
+.nup{color:#8fd6a4;font-weight:600}.ndn{color:#f0a0a0;font-weight:600}
+.flav{display:inline-block;font:600 11px/1.5 -apple-system,system-ui,sans-serif;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--fc) 35%,#1a1d24);color:#fff;border:1px solid color-mix(in srgb,var(--fc) 55%,#000)}
+.ngridwrap{overflow:auto;margin:8px 0 12px;border:1px solid var(--line2);border-radius:9px;background:var(--page)}
+table.ngrid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px;line-height:1.2}
+table.ngrid th,table.ngrid td{border:1px solid var(--line);text-align:center;padding:5px 2px;word-break:break-word}
+table.ngrid thead th,table.ngrid tbody th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:10px}
+table.ngrid tbody th{text-align:left;padding-left:5px;white-space:nowrap}
+table.ngrid td.neu{background:#1c1f27}table.ngrid td.neu a{color:var(--muted);font-style:italic}
+table.ngrid td a{color:var(--fg);font-weight:600}
+h2#natures,h2#natures+p,.natab,.ngridwrap{scroll-margin-top:calc(var(--hdr) + 8px)}

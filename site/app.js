@@ -17,7 +17,7 @@ const LGAME = {E:'Emerald',FRLG:'FireRed/LeafGreen',RS:'Ruby/Sapphire'};
 const REG = {1:['Kanto','#B03A2E'],2:['Johto','#A8862A'],3:['Hoenn','#2E7D4F'],11:['Orre','#7A5A3A']};
 const ROMAN = ['', 'I', 'II', 'III'];
 let PL = {shops:{}, gyms:{}, league:{}, npcs:{}, poi:{}}, TUTORS = {}, NPCBYPOKE = {}, SHOPITEM = {}, LI = {}, ITEMLOC = {}, MAPS = {}, D, L, E, B, P = {}, MV = {}, AB = {}, TY = {}, LOC = {}, encByPoke = {}, learnIdx = null;
-const scrollPos = {}, state = {q:'', type:'', gen:'', mq:'', mtype:'', mcat:'', lreg:'1', lver:null, lgame:'E', spr:'e', cmp: (() => { try { return !!sessionStorage.getItem('pdx-cmp'); } catch { return false; } })()};
+const scrollPos = {}, state = {q:'', type:'', gen:'', mq:'', mtype:'', mcat:'', iq:'', icat:'', lreg:'1', lver:null, lgame:'E', spr:'e', ma: (() => { try { return sessionStorage.getItem('pdx-ma') === 'abilities' ? 'abilities' : 'moves'; } catch { return 'moves'; } })(), cmp: (() => { try { return !!sessionStorage.getItem('pdx-cmp'); } catch { return false; } })()};
 
 let RMAPS = [];
 async function load() {
@@ -29,7 +29,40 @@ async function load() {
   D.pokemon.forEach(p => P[p.id] = p); D.moves.forEach(m => MV[m.id] = m); D.abilities.forEach(a => AB[a.id] = a);
   D.types.forEach(t => TY[t.id] = t); TY[0] = {id:0, n:'???'};
   E.locations.forEach(l => { LOC[l.id] = l; l.a.forEach(a => a.e.forEach(e => (encByPoke[e[1]] ||= []).push([l, a, e]))); });
+  indexItems();
 }
+let ITEMVERS = {};
+function indexItems() {
+  const byTm = {};
+  Object.entries(D.itemMeta || {}).forEach(([id, m]) => { if (m.tm) byTm[m.tm.toUpperCase()] = id; });
+  const aliasKey = k => {
+    const m = String(k).match(/(?:^m\d+:)?(?:n:)?\s*(TM|HM)\s*0*(\d+)/i);
+    return m ? byTm[m[1].toUpperCase() + String(m[2]).padStart(2, '0')] : null;
+  };
+  const addLoc = (id, row) => {
+    const list = (ITEMLOC[id] ||= []);
+    if (!list.some(x => x[0] === row[0] && String(x[2]||'') === String(row[2]||'') && String(x[3]||'') === String(row[3]||''))) list.push(row);
+  };
+  for (const [k, rows] of Object.entries({...ITEMLOC})) {
+    const id = aliasKey(k); if (!id || String(k) === String(id)) continue;
+    rows.forEach(r => addLoc(id, r));
+  }
+  for (const [k, rows] of Object.entries({...SHOPITEM})) {
+    const id = aliasKey(k); if (!id || String(k) === String(id)) continue;
+    (SHOPITEM[id] ||= []).push(...rows.filter(r => !(SHOPITEM[id]||[]).some(x => x[0]===r[0] && x[1]===r[1])));
+  }
+  ITEMVERS = {};
+  const addV = (id, vs) => { const s = (ITEMVERS[id] ||= new Set()); (vs||[]).forEach(v => s.add(+v)); };
+  Object.entries(ITEMLOC).forEach(([id, rows]) => rows.forEach(r => addV(id, r[1])));
+  Object.entries(SHOPITEM).forEach(([id, rows]) => rows.forEach(([, sh]) => addV(id, sh.v)));
+  D.pokemon.forEach(p => Object.entries(p.hi || {}).forEach(([v, xs]) => xs.forEach(([i]) => addV(String(i), [+v]))));
+}
+const itemName = id => {
+  const m = (D.itemMeta || {})[id], n = D.items[id] ?? 'Item ' + id;
+  return m?.tm && m.move && MV[m.move] ? `${m.tm} ${MV[m.move].n}` : n;
+};
+const syncSearchH = () => document.documentElement.style.setProperty('--search-h', (($('.search')?.offsetHeight) || 112) + 'px');
+
 // ---------- helpers ----------
 const tname = id => TY[id]?.n ?? '???';
 const tbadge = (id, sm) => `<a class="t${sm ? ' sm' : ''}" style="background:${TC[tname(id)]}" href="#/t/${id}">${esc(tname(id))}</a>`;
@@ -306,16 +339,39 @@ function pokeView(id) {
 }
 
 // ---------- moves ----------
-function movesView() {
-  setTitle('Moves');
-  $('#app').innerHTML = `<div class="search"><input type="search" id="q" placeholder="Search moves" value="${esc(state.mq)}" autocomplete="off"><div class="row">
-   <select id="ft"><option value="">All types</option>${D.types.map(t => `<option value="${t.id}" ${state.mtype == t.id ? 'selected' : ''}>${t.n}</option>`).join('')}</select>
-   <select id="fc"><option value="">All categories</option>${['physical', 'special', 'status'].map(c => `<option ${state.mcat === c ? 'selected' : ''} value="${c}">${c[0].toUpperCase() + c.slice(1)}</option>`).join('')}</select></div><div class="count" id="cnt"></div></div><div id="ml"></div>`;
-  const draw = () => { const q = state.mq.toLowerCase();
-    const r = D.moves.filter(m => (!q || m.n.toLowerCase().includes(q)) && (!state.mtype || m.t == state.mtype) && (!state.mcat || m.c === state.mcat)).sort((a, b) => a.n.localeCompare(b.n));
-    $('#cnt').textContent = `${r.length} moves`;
-    $('#ml').innerHTML = wtable([['Move'], ['Type'], ['Cat.', 'c'], ['Pwr.', 'n'], ['Acc.', 'n'], ['PP', 'n']], r.map(m => `<tr><td>${mlink(m.id)}</td><td>${tbadge(m.t, 1)}</td><td class="c">${catb(m.c)}</td><td class="n">${m.p ?? '—'}</td><td class="n">${m.a ? m.a + '%' : '—'}</td><td class="n">${m.pp}</td></tr>`), 'under-search'); };
-  $('#q').oninput = e => { state.mq = e.target.value; draw(); }; $('#ft').onchange = e => { state.mtype = e.target.value; draw(); }; $('#fc').onchange = e => { state.mcat = e.target.value; draw(); }; draw();
+function movesView() { maView('moves'); }
+function abilitiesView() { maView('abilities'); }
+function maView(which) {
+  state.ma = which === 'abilities' ? 'abilities' : 'moves';
+  try { sessionStorage.setItem('pdx-ma', state.ma); } catch {}
+  const tab = document.querySelector('#tabs a[data-tab="ma"]');
+  if (tab) tab.setAttribute('href', '#/' + state.ma);
+  const isMv = state.ma === 'moves';
+  setTitle(isMv ? 'Moves' : 'Abilities');
+  $('#app').innerHTML = `<div class="search with-seg"><div class="seg" role="tablist" aria-label="Moves or Abilities">
+    <button type="button" role="tab" data-ma="moves" class="${isMv ? 'on' : ''}" aria-selected="${isMv}">Moves</button>
+    <button type="button" role="tab" data-ma="abilities" class="${isMv ? '' : 'on'}" aria-selected="${!isMv}">Abilities</button></div>
+    <input type="search" id="q" placeholder="${isMv ? 'Search moves' : 'Search abilities'}" value="${esc(state.mq)}" autocomplete="off">
+    ${isMv ? `<div class="row"><select id="ft"><option value="">All types</option>${D.types.map(t => `<option value="${t.id}" ${state.mtype == t.id ? 'selected' : ''}>${t.n}</option>`).join('')}</select>
+    <select id="fc"><option value="">All categories</option>${['physical', 'special', 'status'].map(c => `<option ${state.mcat === c ? 'selected' : ''} value="${c}">${c[0].toUpperCase() + c.slice(1)}</option>`).join('')}</select></div>` : ''}
+    <div class="count" id="cnt"></div></div><div id="ml"></div>`;
+  const draw = () => {
+    const q = state.mq.toLowerCase();
+    if (isMv) {
+      const r = D.moves.filter(m => (!q || m.n.toLowerCase().includes(q)) && (!state.mtype || m.t == state.mtype) && (!state.mcat || m.c === state.mcat)).sort((a, b) => a.n.localeCompare(b.n));
+      $('#cnt').textContent = `${r.length} moves`;
+      $('#ml').innerHTML = wtable([['Move'], ['Type'], ['Cat.', 'c'], ['Pwr.', 'n'], ['Acc.', 'n'], ['PP', 'n']], r.map(m => `<tr><td>${mlink(m.id)}</td><td>${tbadge(m.t, 1)}</td><td class="c">${catb(m.c)}</td><td class="n">${m.p ?? '—'}</td><td class="n">${m.a ? m.a + '%' : '—'}</td><td class="n">${m.pp}</td></tr>`), 'under-search');
+    } else {
+      const r = [...D.abilities].filter(a => !q || a.n.toLowerCase().includes(q) || (a.f || '').toLowerCase().includes(q)).sort((a, b) => a.n.localeCompare(b.n));
+      $('#cnt').textContent = `${r.length} abilities`;
+      $('#ml').innerHTML = wtable([['Ability'], ['Description (Emerald)']], r.map(a => `<tr><td style="white-space:nowrap">${alink(a.id)}</td><td>${esc(a.f)}</td></tr>`), 'under-search');
+    }
+    syncSearchH();
+  };
+  $('#q').oninput = e => { state.mq = e.target.value; draw(); };
+  if (isMv) { $('#ft').onchange = e => { state.mtype = e.target.value; draw(); }; $('#fc').onchange = e => { state.mcat = e.target.value; draw(); }; }
+  $$('.seg [data-ma]').forEach(b => b.onclick = () => { if (b.dataset.ma !== state.ma) location.hash = '#/' + b.dataset.ma; });
+  draw();
 }
 function moveView(id) {
   const m = MV[id]; if (!m) return notFound(); setTitle(m.n);
@@ -348,10 +404,6 @@ function moveWhere(id) {
 }
 const price = r => r[1] == null ? '—' : r[2] === '₽' ? '₽' + r[1].toLocaleString('en-US') : r[2] === 'C' ? r[1].toLocaleString('en-US') + ' Coins' : r[2] === 'BP' ? r[1] + ' BP' : r[1].toLocaleString('en-US') + ' ' + r[2];
 // ---------- abilities ----------
-function abilitiesView() {
-  setTitle('Abilities');
-  $('#app').innerHTML = wtable([['Ability'], ['Description (Emerald)']], [...D.abilities].sort((a, b) => a.n.localeCompare(b.n)).map(a => `<tr><td style="white-space:nowrap">${alink(a.id)}</td><td>${esc(a.f)}</td></tr>`));
-}
 function abilityView(id) {
   const a = AB[id]; if (!a) return notFound(); setTitle(a.n);
   const ps = D.pokemon.filter(p => p.ab.includes(+id));
@@ -363,10 +415,26 @@ function abilityView(id) {
   $('#ibox').style.setProperty('--tc', '#4a5568'); $('#ibox').style.setProperty('--tc2', '#2d3748');
 }
 // ---------- types ----------
+const NATSTAT = {Atk:'Attack', Def:'Defense', SpA:'Sp. Atk', SpD:'Sp. Def', Spe:'Speed'};
+const NATAXIS = ['Atk', 'Def', 'SpA', 'SpD', 'Spe'];
+const FLAVC = {Spicy:'#c4502a', Dry:'#4a6fb5', Sweet:'#c56a8e', Bitter:'#3e8a4a', Sour:'#c4a02a'};
+const flavchip = f => f ? `<span class="flav" style="--fc:${FLAVC[f]||'#666'}">${esc(f)}</span>` : '—';
 function typesView() {
-  setTitle('Type chart');
+  setTitle('Types');
+  const nat = D.natures || [];
+  const by = {}; nat.forEach(n => { by[n.up + '-' + n.down] = n; });
+  const grid = `<div class="ngridwrap"><table class="ngrid nosort"><thead><tr><th><span class="dim small">+ / −</span></th>${NATAXIS.map(s => `<th>−${s}</th>`).join('')}</tr></thead><tbody>${
+    NATAXIS.map(up => `<tr><th>+${up}</th>${NATAXIS.map(down => {
+      const n = by[up + '-' + down]; const neu = n?.neu;
+      return `<td class="${neu ? 'neu' : ''}">${n ? `<a href="#/types" data-jump="nat-${n.n.toLowerCase()}">${esc(n.n)}</a>` : ''}</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const rows = nat.map(n => `<tr id="nat-${n.n.toLowerCase()}"><td>${esc(n.n)}${n.neu ? ' <span class="nneut">Neutral</span>' : ''}</td><td data-s="${n.neu ? '' : n.up}">${n.neu ? '—' : `<span class="nup">+${NATSTAT[n.up]}</span>`}</td><td data-s="${n.neu ? '' : n.down}">${n.neu ? '—' : `<span class="ndn">−${NATSTAT[n.down]}</span>`}</td><td data-s="${n.like || ''}">${n.neu ? '—' : flavchip(n.like)}</td><td data-s="${n.hate || ''}">${n.neu ? '—' : flavchip(n.hate)}</td></tr>`);
   $('#app').innerHTML = `<p class="dim small">Generation III type chart. Rows: attacking type · Columns: defending type.</p><div class="chart"><table><thead><tr><th></th>${D.types.map(t => `<th style="background:${TD[t.n]}">${t.n.slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${D.types.map((a, i) => `<tr><th style="background:${TD[a.n]}"><a style="color:#fff" href="#/t/${a.id}">${a.n.slice(0, 3)}</a></th>${D.chart[i].map(v => `<td class="e${v}">${['0', '½', '', '2', '4'][v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <h2>Types</h2><div style="display:flex;flex-wrap:wrap;gap:4px">${D.types.map(t => tbadge(t.id)).join('')}</div>`;
+  <h2>Types</h2><div style="display:flex;flex-wrap:wrap;gap:4px">${D.types.map(t => tbadge(t.id)).join('')}</div>
+  <h2 id="natures">Natures</h2>
+  <p class="dim small">A Nature raises one stat by 10% and lowers another by 10%. The five Neutral natures raise and lower the same stat, so they have no effect. Liked and disliked flavors matter for Pokéblocks and contests in Generation III.</p>
+  ${grid}
+  ${wtable([['Nature'], ['Raises +10%'], ['Lowers −10%'], ['Likes'], ['Dislikes']], rows, 'natab')}`;
 }
 function typeView(id) {
   const t = TY[id]; if (!t || !+id) return notFound(); setTitle(t.n + ' (type)'); const i = tIdx(id);
@@ -505,16 +573,45 @@ function locationView(id) {
     const on = $('#vg .on'), sg = $('#vg'); if (on) sg.scrollLeft = on.offsetLeft - sg.clientWidth / 2 + on.clientWidth / 2; };
   $('#vg').onclick = e => { if (e.target.dataset.v) { cur = +e.target.dataset.v; draw(); } }; draw();
 }
+const ICATS = ['Poké Balls','Medicine','Battle items','Berries','Held items','Evolution','TMs/HMs','Key items','Mail','Other'];
+function itemsView() {
+  setTitle('Items');
+  $('#app').innerHTML = `<div class="search"><input type="search" id="q" placeholder="Search items" value="${esc(state.iq)}" autocomplete="off"><div class="row">
+    <select id="fc"><option value="">All categories</option>${ICATS.map(c => `<option value="${c}" ${state.icat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div><div class="count" id="cnt"></div></div><div id="il"></div>`;
+  const draw = () => {
+    const q = state.iq.toLowerCase(), cat = state.icat;
+    const ids = Object.keys(D.items).filter(id => {
+      const m = (D.itemMeta || {})[id] || {}, n = itemName(id).toLowerCase();
+      return (!q || n.includes(q) || (D.items[id]||'').toLowerCase().includes(q) || (m.tm||'').toLowerCase().includes(q)) && (!cat || (m.cat || 'Other') === cat);
+    }).sort((a, b) => itemName(a).localeCompare(itemName(b)));
+    $('#cnt').textContent = `${ids.length} items`;
+    const yen = n => n ? '₽' + n.toLocaleString('en-US') : '—';
+    $('#il').innerHTML = wtable([['Item'], ['Category'], ['Price', 'n'], ['Games']], ids.map(id => {
+      const m = (D.itemMeta || {})[id] || {}, vs = [...(ITEMVERS[id] || [])].sort((a, b) => a - b);
+      const move = m.move && MV[m.move] ? ` <span class="dim small">${tbadge(MV[m.move].t, 1)}</span>` : '';
+      return `<tr><td><a href="#/i/${encodeURIComponent(id)}">${esc(itemName(id))}</a>${move}</td><td>${esc(m.cat || 'Other')}</td><td class="n" data-s="${m.cost ?? ''}">${yen(m.cost)}</td><td class="gcell">${vs.length ? vs.map(gbadge).join('') : '<span class="dim">—</span>'}</td></tr>`;
+    }), 'under-search');
+    syncSearchH();
+  };
+  $('#q').oninput = e => { state.iq = e.target.value; draw(); };
+  $('#fc').onchange = e => { state.icat = e.target.value; draw(); };
+  draw();
+}
 function itemView(id) {
   id = decodeURIComponent(id); const n = id.startsWith('n:') ? id.slice(2) : D.items[id];
-  const where = ITEMLOC[id] || [], buy = SHOPITEM[id] || []; if (!n || (id.startsWith('n:') && !where.length && !buy.length)) return notFound(); setTitle(n);
+  const where = ITEMLOC[id] || [], buy = SHOPITEM[id] || []; if (!n || (id.startsWith('n:') && !where.length && !buy.length)) return notFound(); const title = itemName(id); setTitle(title);
   const holders = []; D.pokemon.forEach(p => Object.entries(p.hi || {}).forEach(([v, xs]) => xs.forEach(([i, r]) => { if (i == id) holders.push([p, +v, r]); })));
   const byP = {}; holders.forEach(([p, v, r]) => ((byP[p.id] ||= {})[r] ||= []).push(v));
   const evo = D.pokemon.filter(p => (p.ev || []).some(t => t.includes(n)));
   const desc = D.itemDesc?.[id];
   const lname = lid => LOC[lid] ? llink(LOC[lid]) : esc(MAPS[lid]?.src || '#' + lid);
   where.sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]) || (LOC[a[0]]?.n || '').localeCompare(LOC[b[0]]?.n || ''));
-  $('#app').innerHTML = `<div class="ibox" id="ibox" style="--tc:#4a5568;--tc2:#2d3748"><div class="head"><div style="flex:1"><b>${esc(n)}</b><br><span>Item</span></div></div>${desc ? `<div class="pad small">${esc(desc)}</div>` : ''}</div>
+  $('#app').innerHTML = `<div class="ibox" id="ibox" style="--tc:#4a5568;--tc2:#2d3748"><div class="head"><div style="flex:1"><b>${esc(title)}</b><br><span>${((D.itemMeta||{})[id]||{}).tm && MV[(D.itemMeta||{})[id].move] ? 'TM/HM · ' + esc(D.itemMeta[id].tm) : 'Item'}</span></div></div>${(() => { const m = (D.itemMeta||{})[id] || {}; const bits = [];
+      if (m.cat) bits.push(esc(m.cat));
+      if (m.cost) bits.push('₽' + m.cost.toLocaleString('en-US'));
+      if (m.tm && m.move && MV[m.move]) bits.push('Teaches ' + mlink(m.move) + (MV[m.move].t != null ? ' ' + tbadge(MV[m.move].t, 1) : ''));
+      return `${bits.length ? `<div class="pad small">${bits.join(' · ')}</div>` : ''}${desc ? `<div class="pad small">${esc(desc)}</div>` : ''}`;
+    })()}</div>
    <h2 id="where">Where to find</h2>${where.length ? wtable([['Location'], ['Games', 'gcell']], where.map(([lid, vs, how, note]) => `<tr><td><div class="iname">${lname(lid)} ${howchip(how)}</div>${note ? `<div class="inote">${esc(note)}</div>` : ''}</td><td class="gcell">${vs.map(gbadge).join('')}</td></tr>`), 'nosticky') : (buy.length ? '<p class="dim small pad">Not found lying around; see shops below.</p>' : '<p class="dim small pad">Not found lying around in any listed location (may be held or event-only).</p>')}
    ${buy.length ? `<h2 id="buy">Where to buy</h2>` + wtable([['Shop'], ['Price', 'n'], ['Games', 'gcell']], buy.map(([lid, sh, r]) => `<tr><td><div class="iname">${lname(lid)}</div><div class="inote">${esc(sh.n)}${r[3] ? ' · ' + esc(r[3]) : ''}</div></td><td class="n nowrap">${price(r)}</td><td class="gcell">${sh.v.map(gbadge).join('')}</td></tr>`), 'nosticky') : ''}
    ${holders.length ? `<h2>Held by wild Pokémon</h2>${wtable([['Pokémon'], ['Games'], ['Chance', 'n']], Object.entries(byP).flatMap(([pid, rs]) => Object.entries(rs).map(([r, vs]) => `<tr><td><a class="lnkrow" href="#/p/${pid}">${sprite(+pid, 40)}<span>${esc(pname(+pid))}</span></a></td><td>${vs.sort((a, b) => a - b).map(gbadge).join('')}</td><td class="n">${r}%</td></tr>`)), 'nosticky')}` : ''}
@@ -541,7 +638,7 @@ document.addEventListener('click', e => { const f = e.target.closest('[data-full
 function aboutView() {
   setTitle('About');
   $('#app').innerHTML = `<div class="ibox" id="ibox" style="--tc:#7a2b2b;--tc2:#3b3f4a"><div class="head"><div style="flex:1"><b>PocketDex</b><br><span>Offline Pokémon reference · Generations I–III</span></div></div>
-  <div class="grid" style="padding-top:8px"><div class="cell full"><b>Coverage</b><div>${D.pokemon.filter(p => !p.form).length} Pokémon (+${D.pokemon.filter(p => p.form).length} forms), ${D.moves.length} moves, ${D.abilities.length} Abilities, ${E.locations.length} locations · Red/Blue/Yellow → Emerald, FireRed/LeafGreen, Colosseum/XD</div></div></div></div>
+  <div class="grid" style="padding-top:8px"><div class="cell full"><b>Coverage</b><div>${D.pokemon.filter(p => !p.form).length} Pokémon (+${D.pokemon.filter(p => p.form).length} forms), ${D.moves.length} moves, ${D.abilities.length} Abilities, ${Object.keys(D.items).length} items, ${(D.natures||[]).length} natures, ${E.locations.length} locations · Red/Blue/Yellow → Emerald, FireRed/LeafGreen, Colosseum/XD</div></div></div></div>
   <h2>Sources &amp; credits</h2>
   <p><b>PokéAPI</b> (<a href="https://pokeapi.co">pokeapi.co</a>, CSV data dump, BSD-3-Clause) — primary source: species, forms, Gen III types/stats/abilities/EV yields, moves (Gen III values), learnsets, evolutions, Pokédex entries, encounters, wild held items, type chart. Sprites: <a href="https://github.com/PokeAPI/sprites">PokeAPI/sprites</a> (Emerald and FireRed/LeafGreen).</p>
   <p><b>Bulbapedia</b> (<a href="https://bulbapedia.bulbagarden.net">bulbapedia.bulbagarden.net</a>, text under <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/">CC BY-NC-SA 2.5</a>) — Generation III Ability effects, location item lists, shop stock, Gym Leader / Elite Four teams, Move Tutors, in-game trades, gift Pokémon, NPC services and abridged location text, event availability (Mew, Celebi, Jirachi, Deoxys, Lugia, Ho-Oh, Latias, Latios) and location maps (Bulbagarden Archives). Layout inspired by Bulbapedia.</p>
@@ -626,10 +723,13 @@ function route() {
   scrollPos[lastHash] = window.scrollY; lastHash = location.hash;
   const [, view = '', id] = (location.hash || '#/').split('/');
   $('#app').removeAttribute('style');
-  const R = {'': listView, p: pokeView, moves: movesView, m: moveView, abilities: abilitiesView, a: abilityView, types: typesView, t: typeView, locations: locationsView, l: locationView, about: aboutView, i: itemView, eg: eggView, cheats: cheatsView};
+  const R = {'': listView, p: pokeView, moves: movesView, m: moveView, abilities: abilitiesView, a: abilityView, types: typesView, t: typeView, locations: locationsView, l: locationView, about: aboutView, i: itemView, items: itemsView, eg: eggView, cheats: cheatsView};
   (R[view] || notFound)(id && decodeURIComponent(id));
-  const tab = {'': '#/', p: '#/', moves: '#/moves', m: '#/moves', abilities: '#/abilities', a: '#/abilities', types: '#/types', t: '#/types', locations: '#/locations', l: '#/locations', cheats: '#/cheats'}[view];
-  $$('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === tab));
+  const tab = {'': '#/', p: '#/', moves: '#/moves', m: '#/moves', abilities: '#/abilities', a: '#/abilities', types: '#/types', t: '#/types', locations: '#/locations', l: '#/locations', cheats: '#/cheats', items: '#/items', i: '#/items'}[view];
+  const ma = document.querySelector('#tabs a[data-tab="ma"]');
+  if (ma && (view === 'moves' || view === 'm' || view === 'abilities' || view === 'a')) ma.setAttribute('href', '#/' + (view === 'abilities' || view === 'a' ? 'abilities' : 'moves'));
+  $$('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === tab || (a.dataset.tab === 'ma' && (view === 'moves' || view === 'm' || view === 'abilities' || view === 'a')) || (a.getAttribute('href') === '#/items' && (view === 'items' || view === 'i'))));
+
   $('#back').style.visibility = id || view === 'about' ? 'visible' : 'hidden';
   window.scrollTo(0, scrollPos[location.hash] || 0);
 }

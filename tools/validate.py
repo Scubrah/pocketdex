@@ -13,6 +13,8 @@ def eff(a, b): return d['chart'][T[a]][T[b]] / 2
 check('386 species', len([p for p in d['pokemon'] if 'form' not in p]) == 386)
 check('alt forms = Deoxys x3 + Castform x3', sorted(p['id'] for p in d['pokemon'] if 'form' in p) == [10001,10002,10003,10013,10014,10015])
 check('354 moves', len(d['moves']) == 354); check('76 abilities', len(d['abilities']) == 76); check('17 types, no Fairy', len(d['types']) == 17 and 'Fairy' not in T)
+check('25 natures', len(d.get('natures') or []) == 25 and sum(1 for n in d['natures'] if n.get('neu')) == 5)
+check('Gen 1–3 item catalog', len(d['items']) >= 340 and len(d.get('itemMeta') or {}) == len(d['items']))
 check('Clefairy Normal', types(35) == ['Normal']); check('Jigglypuff Normal', types(39) == ['Normal']); check('Marill Water', types(183) == ['Water'])
 check('Snubbull Normal', types(209) == ['Normal']); check('Ralts Psychic', types(280) == ['Psychic']); check('Magnemite Elec/Steel', types(81) == ['Electric', 'Steel'])
 check('Butterfree SpA 80', P[12]['s'][3] == 80); check('Pikachu Def 30', P[25]['s'][2] == 30); check('Beedrill Atk 80', P[15]['s'][1] == 80)

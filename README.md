@@ -97,3 +97,10 @@ worker installs in the background and takes over on the next launch.
   Device type = what the source states, else inferred from the code format (marked *).
 - Check: `python3 tools/validate_cheats.py` (every code line must appear verbatim in its credited source).
 - UI test/screenshots: `node tools/test/design-v7.mjs` → `screenshots-review/design-v7/`.
+
+## v8 — Natures, merged Moves/Abilities, Items tab
+- The Types tab now has a Natures section under the type chart: all 25 Gen 3 natures, +10%/−10% stats, liked/disliked Pokéblock flavors, a compact 5×5 grid, and a sortable table. Neutral natures are marked. Data from PokéAPI, checked against [Bulbapedia's Nature page](https://bulbapedia.bulbagarden.net/wiki/Nature) (`python3 tools/validate_natures.py`).
+- Moves and Abilities share one tab with a Moves | Abilities switch at the top (remembered for the session). `#/moves`, `#/abilities`, `#/m/…` and `#/a/…` still work.
+- New **Items** tab (`#/items`) lists the Gen 1–3 catalog (name, category, price, game badges), with search and category filters. Each row opens the existing item page.
+- Build the catalog with `python3 tools/build_catalog.py` (adds `natures` and `itemMeta` to `dex.json` from cached PokéAPI CSVs).
+- UI test/screenshots: `node tools/test/design-v8.mjs` → `screenshots-review/design-v8/`.
